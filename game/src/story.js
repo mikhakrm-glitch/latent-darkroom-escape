@@ -7,7 +7,6 @@ export const INTRO = [
 
 export const SAY = {
   obscuraUp: 'Right-side up: MERCER & SON, Photographic Chemists — and over the shop door, No. 612.',
-  apron: 'A darkroom apron, stiff with fixer. A stub of red wax pencil sits in its pocket. Red on red — you would never see it under this lamp.',
   pencilTaken: 'Red wax pencil, worn to a stub. Red on red — whoever wrote in the dark used a pencil like this.',
   apronEmpty: 'The apron hangs heavy on its hook. Its pocket is empty now, dusted with red wax shavings.',
   clock: 'Stopped at 3:33. Its key is missing — or it simply stopped to listen.',
