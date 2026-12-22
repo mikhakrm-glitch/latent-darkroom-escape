@@ -14,9 +14,10 @@ export function isOverlayOpen() {
   return active !== null;
 }
 
-function openOverlay(name, game, opts) {
+function openOverlay(name, game, opts = {}) {
   const builder = builders.get(name);
   if (!builder || !root) return;
+  root.classList.toggle('fill', Boolean(opts.fill));
   if (active) closeOverlay();
   const spec = builder(game, opts);
   root.hidden = false;
@@ -67,6 +68,7 @@ function closeOverlay() {
   window.removeEventListener('keydown', active.onKey, true);
   active = null;
   root.hidden = true;
+  root.classList.remove('fill');
   root.innerHTML = '';
 }
 

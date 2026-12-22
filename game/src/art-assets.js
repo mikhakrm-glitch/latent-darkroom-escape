@@ -5,6 +5,7 @@ const FILES = {
   exposed: 'exposed-plate.svg',
   timer: 'timer-dial.svg',
   note: 'note.svg',
+  pencil: 'pencil.svg',
 };
 const strings = {};
 
@@ -24,3 +25,4 @@ export const developedPhotoSVG = () => strings.developed || '';
 export const exposedPlateSVG = () => strings.exposed || '';
 export const timerDialSVG = () => strings.timer || '';
 export const noteSVG = () => strings.note || '';
+export const pencilSVG = () => strings.pencil || '';

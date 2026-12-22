@@ -282,3 +282,26 @@ body:not(.playing):not(.shot) #pockets,body:not(.playing):not(.shot) #hintBtn,bo
 
 #cab-note{transition:opacity .3s ease;}
 #room.note-taken #cab-note{opacity:0;pointer-events:none;}
+#overlay.fill{align-items:stretch;justify-content:stretch;}
+#overlay.fill .overlay-backdrop{display:none;}
+#overlay.fill .overlay-panel{position:absolute;left:0;top:0;width:1280px;height:720px;max-height:none;border:0;border-radius:0;padding:16px 36px 20px;display:flex;flex-direction:column;background:radial-gradient(110% 110% at 50% 35%,#481d1e 0%,#280f11 55%,#150809 100%);}
+#overlay.fill .overlay-close{display:none;}
+#overlay.fill .overlay-title{font-size:34px;letter-spacing:3px;margin:0 0 2px;}
+#overlay.fill .overlay-sub{font-size:19px;margin:0 0 8px;max-width:none;color:#d8ab91;}
+#overlay.fill .overlay-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;}
+#overlay.fill .projection-frame{padding:8px;width:max-content;max-width:100%;margin:0 auto;}
+#overlay.fill .projection-big{display:block;width:1040px;height:471px;max-width:none;}
+#overlay.fill .projection-bar{max-width:1056px;margin:10px auto 0;align-items:center;}
+#overlay.fill .projection-note{font-size:23px;}
+#overlay.fill .projection-bar .btn-brass{font-size:19px;padding:10px 26px;flex:none;}
+#overlay.fill .develop-stage{flex-direction:row;align-items:center;justify-content:center;gap:32px;}
+#overlay.fill .develop-frame{width:680px;padding:10px;}
+#overlay.fill .develop-caption{max-width:430px;font-size:23px;text-align:left;margin:0;line-height:1.4;}
+#overlay.fill .ghost-note{font-size:19px;}
+#overlay.fill .overlay-panel.panel-keypad{display:grid;grid-template-columns:430px 560px;grid-template-rows:auto auto 1fr;justify-content:center;align-content:center;align-items:start;column-gap:56px;}
+#overlay.fill .overlay-panel.panel-keypad .overlay-title{grid-column:1;grid-row:1;font-size:38px;margin-top:175px;}
+#overlay.fill .overlay-panel.panel-keypad .overlay-sub{grid-column:1;grid-row:2;font-size:25px;line-height:1.45;color:#f0d2b8;margin-top:8px;align-self:start;}
+#overlay.fill .overlay-panel.panel-keypad .overlay-body{grid-column:2;grid-row:1 / span 3;}
+#overlay.fill .keypad-plate{width:560px;padding:22px 26px;}
+#overlay.fill .keypad-key{height:70px;font-size:30px;}
+#overlay.fill .kp-cell{height:80px;width:92px;font-size:56px;}

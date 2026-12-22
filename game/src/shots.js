@@ -25,7 +25,7 @@ export function takeShot(name, game) {
       pose({ ...base, projectionInverted: true, cabinetUnlocked: true, dialDigits: [6, 1, 2], ...PLATE_POCKET });
       game.refresh();
       game.setCaption('Right-side up: MERCER & SON, Photographic Chemists — and over the door, No. 612.');
-      game.openOverlay('projection');
+      game.openOverlay('projection', { fill: true });
       break;
     case 'dial':
       pose({ ...base, dialDigits: [6, 1, 2] });
@@ -43,13 +43,13 @@ export function takeShot(name, game) {
       pose({ ...base, projectionInverted: true, cabinetUnlocked: true, dialDigits: [6, 1, 2], timerSeconds: EXPOSURE_SECONDS, ...PLATE_DONE_POCKET });
       game.refresh();
       game.setCaption('Only the plate remembers what red ink wrote on the wall.');
-      game.openOverlay('developed');
+      game.openOverlay('developed', { fill: true });
       break;
     case 'keypad':
       pose({ ...base, projectionInverted: true, cabinetUnlocked: true, dialDigits: [6, 1, 2], ...PLATE_DONE_POCKET, keypadEntry: '7419' });
       game.refresh();
       game.setCaption('Seven. Four. One. Nine.');
-      game.openOverlay('keypad');
+      game.openOverlay('keypad', { fill: true });
       break;
     case 'pencil':
       pose({ ...base, ...POCKETED, inventory: ['wax-pencil'] });

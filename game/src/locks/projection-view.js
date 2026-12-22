@@ -4,7 +4,7 @@ import { streetSceneGroup } from '../room/part-obscura.js';
 const NOTE_DOWN = 'The lens keeps the street upside down — rooftops at the bottom, cobbles at the top, and the shop sign folded over itself.';
 const NOTE_UP = '<b>MERCER &amp; SON</b>, Photographic Chemists — and over the shop door, No. <b>612</b>.';
 
-export function projectionView(game) {
+export function projectionView(game, opts = {}) {
   const { state } = game;
   let rightSide = state.projectionInverted;
   return {
@@ -14,7 +14,7 @@ export function projectionView(game) {
     html: `
 <div class="projection-view">
 <div class="projection-frame">
-<svg class="projection-big" id="proj-big" viewBox="0 0 300 256" role="img" aria-label="The street outside seen through the obscura lens">${streetSceneGroup('big', !rightSide)}</svg>
+<svg class="projection-big" id="proj-big" viewBox="${opts.fill ? '0 44 300 136' : '0 0 300 256'}" preserveAspectRatio="${opts.fill ? 'xMidYMid slice' : 'xMidYMid meet'}" role="img" aria-label="The street outside seen through the obscura lens">${streetSceneGroup('big', !rightSide)}</svg>
 </div>
 <div class="projection-bar">
 <p class="projection-note" id="proj-note">${rightSide ? NOTE_UP : NOTE_DOWN}</p>
