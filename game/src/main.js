@@ -1,6 +1,6 @@
 // LATENT — a darkroom escape. Boots the room, mirrors state into the DOM, routes hotspots, runs title and ending.
 import { buildRoom } from './room/build-room.js';
-import { seedDust, flyPickup } from './effects.js';
+import { seedDust, flyPickup, bindHoverTip } from './effects.js';
 import { createAudio } from './audio.js';
 import { createInventory } from './inventory.js';
 import { createHints } from './hints.js';
@@ -266,6 +266,8 @@ roomEl.addEventListener('keydown', (event) => {
   if (!state.started || state.ended || isOverlayOpen()) return;
   handleHot(hot.dataset.hot);
 });
+
+bindHoverTip(roomEl, () => state.started && !state.ended && !isOverlayOpen());
 
 let lastHover = 0;
 roomEl.addEventListener('pointerover', (event) => {

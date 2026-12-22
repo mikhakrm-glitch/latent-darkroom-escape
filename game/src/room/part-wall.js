@@ -117,7 +117,7 @@ const r2 = i % 3 === 0 ? 24 : 22;
 ticks += `<line x1="${cx + Math.sin(a) * r1}" y1="${cy - Math.cos(a) * r1}" x2="${cx + Math.sin(a) * r2}" y2="${cy - Math.cos(a) * r2}" stroke="#3a2718" stroke-width="${i % 3 === 0 ? 2 : 1.1}"/>`;
 }
 return `
-<g class="hot" data-hot="clock" tabindex="0" role="button" aria-label="A stopped wall clock">
+<g class="hot" data-hot="clock" data-label="Stopped clock" tabindex="0" role="button" aria-label="A stopped wall clock">
 <circle cx="${cx}" cy="${cy}" r="37" fill="#0e0707" opacity=".55"/>
 <rect x="${cx - 4}" y="${cy - 43}" width="8" height="8" rx="2" fill="url(#gBrass)" stroke="#5c3d15" stroke-width="1"/>
 <circle cx="${cx}" cy="${cy}" r="33" fill="url(#gFrameWood)" stroke="#5a3620" stroke-width="2"/>
@@ -141,7 +141,7 @@ ${glintDot(238, 60)}
 
 function apronOnHook() {
   return `
-<g class="hot" data-hot="apron" tabindex="0" role="button" aria-label="An apron on a hook">
+<g class="hot" data-hot="apron" data-label="Apron" tabindex="0" role="button" aria-label="An apron on a hook">
 <circle cx="1232" cy="318" r="4" fill="url(#gBrassRound)" stroke="#3a2410" stroke-width="1"/>
 <path d="M1218 328 L1232 320 M1246 328 L1232 320" stroke="#3a2628" stroke-width="2.4" stroke-linecap="round"/>
 <path d="M1206 336 C 1200 366 1198 420 1200 470 L1204 524 L1256 530 L1258 470 C 1260 420 1258 366 1252 336 C 1240 328 1222 328 1206 336 Z" fill="#2e1f21" stroke="#53383a" stroke-width="1.6"/>

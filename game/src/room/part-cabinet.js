@@ -16,7 +16,7 @@ ${label(x, top + h * 0.4 + h * 0.4 * 0.66, tag, { size: 6.2, fill: '#2c1c13', fo
 
 function bottles() {
   return `
-<g class="hot" data-hot="bottles" tabindex="0" role="button" aria-label="Bottles of developer, stop bath and fixer">
+<g class="hot" data-hot="bottles" data-label="Chemical bottles" tabindex="0" role="button" aria-label="Bottles of developer, stop bath and fixer">
 ${bottle(986, 50, 24, 'url(#gBottleAmber)', '#3a2412', 'D-76')}
 ${bottle(1016, 40, 20, 'url(#gVerdigris)', '#1d4a44', 'STOP')}
 ${bottle(1044, 46, 22, 'url(#gVerdigris)', '#3a2412', 'FIX')}
@@ -70,7 +70,7 @@ function cabinetOpenBits() {
 <polygon points="1138,246 1154,240 1154,410 1138,402" fill="#2c1512" stroke="#5a3320" stroke-width="1.2"/>
 <line x1="1151" y1="243" x2="1151" y2="406" stroke="#8a5a3a" stroke-width="1" opacity=".5"/>
 <!-- Plate IV on the middle shelf -->
-<g id="plate-iv" class="hot" data-hot="plate" tabindex="0" role="button" aria-label="Plate IV on the middle shelf">
+<g id="plate-iv" class="hot" data-hot="plate" data-label="Plate IV" tabindex="0" role="button" aria-label="Plate IV on the middle shelf">
 <g transform="rotate(-2 1043 334)">
 <rect x="1014" y="318" width="58" height="32" rx="2" fill="url(#gGlassDark)" stroke="#8b96a2" stroke-width="1.3"/>
 <line x1="1020" y1="323.5" x2="1046" y2="323" stroke="#9fc0d8" stroke-width="1.3" opacity=".5"/>
@@ -101,7 +101,7 @@ function cabinetClosedBits() {
 function dialLock() {
   const windows = [[1024, 'room-dial-d1'], [1048, 'room-dial-d2'], [1072, 'room-dial-d3']];
   return `
-<g class="hot" data-hot="cabinet" tabindex="0" role="button" aria-label="The plate cabinet’s three-window brass dial">
+<g class="hot" data-hot="cabinet" data-label="Plate cabinet dial" tabindex="0" role="button" aria-label="The plate cabinet’s three-window brass dial">
 <rect x="1000" y="416" width="110" height="46" rx="7" fill="#120a08" opacity=".55"/>
 <ellipse cx="1054" cy="439" rx="76" ry="50" fill="url(#gLockGlow)"/>
 <rect x="1002" y="418" width="106" height="42" rx="6" fill="url(#gBrass)" stroke="#5c3d15" stroke-width="1.7"/>

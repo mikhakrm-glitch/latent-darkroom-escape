@@ -29,7 +29,7 @@ function testStrip() {
   }
   const ring = `<g transform="rotate(-8 582 407.5)"><ellipse cx="582" cy="407.5" rx="20" ry="26" fill="none" stroke="#ff3c2c" stroke-width="2.6"/><ellipse cx="582" cy="407.5" rx="17.5" ry="23" fill="none" stroke="#ff8a66" stroke-width=".9" opacity=".7"/></g>`;
   return `
-<g class="hot" data-hot="teststrip" tabindex="0" role="button" aria-label="A strip of exposure tests pinned to the wall">
+<g class="hot" data-hot="teststrip" data-label="Test strip" tabindex="0" role="button" aria-label="A strip of exposure tests pinned to the wall">
 <rect x="486" y="380" width="150" height="62" rx="3" fill="#170d0c" stroke="#4a2f1c" stroke-width="1.6"/>
 <rect x="486" y="380" width="150" height="62" rx="3" fill="url(#pHatchFine)" opacity=".3"/>
 <circle cx="561" cy="383" r="2.6" fill="url(#gBrassRound)"/>
@@ -57,7 +57,7 @@ ${label(x, 486.6, name, { size: 8, fill: '#2c1c13', font: 'type', spacing: 0.6 }
 
 function trays() {
   return `
-<g class="hot" data-hot="tray" tabindex="0" role="button" aria-label="Three developing trays">
+<g class="hot" data-hot="tray" data-label="Developing trays" tabindex="0" role="button" aria-label="Three developing trays">
 ${tray(533, 'gLiquidDev', 'DEVELOP', `
 <g id="tray-plate" transform="rotate(-3 534 456)">
 <rect x="512" y="448.5" width="44" height="15.5" rx="2" fill="url(#gGlassDark)" stroke="#6c7a86" stroke-width=".9" opacity=".95"/>
@@ -148,7 +148,7 @@ function enlarger() {
 <circle cx="862" cy="361.5" r="3" fill="#ffd9c2" opacity=".5"/>
 </g>
 <!-- timer control box -->
-<g class="hot" data-hot="timer" tabindex="0" role="button" aria-label="The enlarger’s expose timer dial">
+<g class="hot" data-hot="timer" data-label="Exposure timer dial" tabindex="0" role="button" aria-label="The enlarger’s expose timer dial">
 <ellipse cx="851" cy="410" rx="54" ry="50" fill="url(#gLockGlow)"/>
 <rect x="816" y="380" width="70" height="60" rx="7" fill="#2b1512" stroke="#6e4a1c" stroke-width="1.8"/>
 <rect x="816" y="380" width="70" height="60" rx="7" fill="url(#pHatchFine)" opacity=".3"/>

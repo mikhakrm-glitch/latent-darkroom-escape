@@ -51,3 +51,28 @@ export function flyPickup(text, fromX, fromY) {
   el.style.opacity = '0';
   setTimeout(() => el.remove(), 700);
 }
+
+/** Small brass nameplate label following the pointer over a hotspot. */
+export function bindHoverTip(roomSvg, isActive) {
+  const tip = document.createElement('div');
+  tip.id = 'tip';
+  document.getElementById('stage').appendChild(tip);
+  const move = (event) => {
+    if (!isActive()) { tip.classList.remove('on'); return; }
+    const hot = event.target.closest?.('[data-hot]');
+    if (!hot) { tip.classList.remove('on'); return; }
+    const text = hot.dataset.label || hot.getAttribute('aria-label') || '';
+    if (!text) { tip.classList.remove('on'); return; }
+    if (tip.textContent !== text) tip.textContent = text;
+    const sr = document.getElementById('stage').getBoundingClientRect();
+    const scale = sr.width / 1280 || 1;
+    const x = (event.clientX - sr.left) / scale;
+    const y = (event.clientY - sr.top) / scale;
+    tip.style.left = Math.min(1120, Math.max(12, x + 20)) + 'px';
+    tip.style.top = Math.max(48, y - 34) + 'px';
+    tip.classList.add('on');
+  };
+  roomSvg.addEventListener('pointermove', move);
+  roomSvg.addEventListener('pointerleave', () => tip.classList.remove('on'));
+  document.getElementById('overlay').addEventListener('click', () => tip.classList.remove('on'));
+}

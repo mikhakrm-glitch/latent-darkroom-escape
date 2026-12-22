@@ -3,7 +3,7 @@ import { glintOval, glintFrame, glintDot } from './palette.js';
 
 function safelight() {
   return `
-<g class="hot" data-hot="lamp" tabindex="0" role="button" aria-label="The red safelight">
+<g class="hot" data-hot="lamp" data-label="Red safelight" tabindex="0" role="button" aria-label="The red safelight">
 <ellipse cx="884" cy="24" rx="16" ry="4.4" fill="#241c1e" stroke="#0c0809" stroke-width="1.2"/>
 <line x1="884" y1="26" x2="884" y2="53" stroke="#140d0e" stroke-width="4"/>
 <line x1="884" y1="28" x2="884" y2="52" stroke="#6a5a5e" stroke-width="1" opacity=".45" stroke-dasharray="2 3"/>
@@ -88,7 +88,7 @@ function filmStrip(x, y, len, rot) {
 
 function dryingLine() {
   return `
-<g class="hot" data-hot="prints" tabindex="0" role="button" aria-label="Prints and film strips clipped to a drying line">
+<g class="hot" data-hot="prints" data-label="Drying line prints" tabindex="0" role="button" aria-label="Prints and film strips clipped to a drying line">
 <circle cx="952" cy="58" r="3.4" fill="#2a2326" stroke="#0c0809" stroke-width="1"/>
 <circle cx="1206" cy="96" r="3.4" fill="#2a2326" stroke="#0c0809" stroke-width="1"/>
 <path d="M 952 58 Q 1076 114 1206 96" stroke="#c9b08a" stroke-width="1.8" fill="none" opacity=".85"/>

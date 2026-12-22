@@ -57,7 +57,7 @@ function keypad() {
     keysOut += label(x, y + 2, ch, { size: 5.4, fill: '#2c1a0a' });
   }
   return `
-<g class="hot" data-hot="keypad" tabindex="0" role="button" aria-label="The door keypad">
+<g class="hot" data-hot="keypad" data-label="Door keypad" tabindex="0" role="button" aria-label="The door keypad">
 <ellipse cx="262" cy="368" rx="60" ry="70" fill="url(#gLockGlow)"/>
 <rect x="228" y="316" width="68" height="104" rx="7" fill="#140b08" opacity=".6"/>
 <rect x="230" y="318" width="64" height="100" rx="6" fill="url(#gBrass)" stroke="#5c3d15" stroke-width="1.8"/>
@@ -111,7 +111,7 @@ return `
 <path d="M 88 597 L 330 597 L 348 616 L 70 616 Z" fill="#0e0707"/>
 <path d="M 88 597 L 330 597 L 334 602 L 84 602 Z" fill="#3a211a" opacity=".5"/>
 <path d="M96 604 h228 M112 610 h196" stroke="#24130f" stroke-width="1.4" opacity=".8"/>
-<g id="door-closed" class="hot" data-hot="door" tabindex="0" role="button" aria-label="The iron door">
+<g id="door-closed" class="hot" data-hot="door" data-label="Iron door" tabindex="0" role="button" aria-label="The iron door">
 ${doorLeaf()}
 ${glintFrame(98, 118, 214, 468, 10)}
 ${glintDot(130, 140)}

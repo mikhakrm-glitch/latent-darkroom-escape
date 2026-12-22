@@ -277,3 +277,5 @@ body:not(.playing):not(.shot) #pockets,body:not(.playing):not(.shot) #hintBtn,bo
 #apron-pencil{transition:opacity .3s ease;}
 #room.pencil-taken #apron-pencil{opacity:0;pointer-events:none;}
 .fly-item{position:absolute;z-index:35;padding:5px 10px;border-radius:4px;background:#f3e4c4;color:#3a2412;font-family:var(--type);font-size:12.5px;border:1px solid #b98a44;box-shadow:0 8px 20px rgba(0,0,0,.6);pointer-events:none;transition:transform .62s cubic-bezier(.3,.75,.35,1),opacity .62s ease;}
+
+#tip{position:absolute;z-index:32;pointer-events:none;padding:5px 13px 4px;border-radius:3px;background:rgba(24,11,10,.92);border:1px solid rgba(214,161,75,.75);color:#f4dfb8;font-family:var(--serif-sc);font-size:14px;letter-spacing:1.5px;box-shadow:0 6px 18px rgba(0,0,0,.55);opacity:0;transition:opacity .14s ease;white-space:nowrap;}#tip.on{opacity:1;}

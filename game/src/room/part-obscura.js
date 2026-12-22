@@ -124,7 +124,7 @@ return `
       <stop offset="1" stop-color="#0a0e1c" stop-opacity=".74"/>
     </radialGradient>
   </defs>
-  <g class="hot" data-hot="obscura" tabindex="0" role="button" aria-label="The projection sheet on the wall">
+  <g class="hot" data-hot="obscura" data-label="Camera obscura" tabindex="0" role="button" aria-label="The projection sheet on the wall">
     <!-- cold light spilling off the canvas onto the wall, and its shadow -->
     <ellipse cx="620" cy="206" rx="300" ry="250" fill="url(#gColdSpill)"/>
     <ellipse cx="620" cy="354" rx="180" ry="11" fill="#040203" opacity=".6" filter="url(#fSoft2)"/>
@@ -164,7 +164,7 @@ return `
     <rect x="374" y="344" width="36" height="14" rx="3" fill="url(#gBrass)" stroke="#5c3d15" stroke-width="1.4"/>
     <circle cx="392" cy="364" r="4.6" fill="url(#gBrassRound)" stroke="#5c3d15" stroke-width="1"/>
     <rect x="377" y="361" width="30" height="5.6" rx="2.8" fill="url(#gBrass)" stroke="#5c3d15" stroke-width="1" transform="rotate(-16 392 364)"/>
-    <g class="hot" data-hot="obscura" tabindex="0" role="button" aria-label="The camera obscura box">
+    <g class="hot" data-hot="obscura" data-label="Camera obscura" tabindex="0" role="button" aria-label="The camera obscura box">
       <!-- faint light cone from lens to sheet -->
       <polygon points="486,310 472,86 472,332" fill="#b9d0ff" opacity=".035"/>
       <!-- wooden box -->
