@@ -1,6 +1,8 @@
 // The hint lamp: wakes only after 45 s without progress, then offers hints one nudge at a time.
 import { HINTS, SAY } from './story.js';
+
 const STALL_MS = 45000;
+
 export function createHints(game) {
   const btn = document.getElementById('hintBtn');
   const toast = document.getElementById('hintToast');

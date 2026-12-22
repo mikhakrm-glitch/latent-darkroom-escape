@@ -1,5 +1,6 @@
 // Lock 1 — the plate cabinet's three-window brass dial (612, read off the street through the obscura).
 import { SAY } from '../story.js';
+
 export function dialLockView(game) {
   const { state } = game;
   let selected = 0;

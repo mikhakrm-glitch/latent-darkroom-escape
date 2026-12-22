@@ -1,5 +1,6 @@
 // Room shell: mottled walls, floorboards, stopped clock, fuse box, floor props and the apron.
 import { label, glintOval, glintFrame, glintDot } from './palette.js';
+
 function wallsAndFloor() {
   const boards = [[110, -324], [205, -151], [300, 22], [395, 195], [490, 367], [585, 540], [695, 740], [790, 913], [885, 1086], [980, 1258], [1075, 1431], [1170, 1604]];
   let boardLines = '';
@@ -69,6 +70,7 @@ ${boardLines}
 <path d="M1210 26 Q 1244 60 1280 82 M1210 26 Q 1236 44 1246 0 M1210 26 Q 1262 68 1276 76 M1210 26 Q 1232 40 1240 8" stroke="#d8c8b0" stroke-width=".8" opacity=".14" fill="none"/>
 </g>`;
 }
+
 function fuseBox() {
   return `
 <g id="fuse-box">
@@ -86,6 +88,7 @@ function fuseBox() {
 ${label(360, 105, 'FUSES', { size: 5.2, fill: '#3a2c1e', spacing: 1.3 })}
 </g>`;
 }
+
 function floorProps() {
   return `
 <g id="floor-props">
@@ -100,11 +103,14 @@ function floorProps() {
 <rect x="107" y="562" width="3" height="12" rx="1.5" fill="#fff" opacity=".25"/>
 </g>`;
 }
+
 function stoppedClock() {
+
 const cx = 200;
 const cy = 86;
 let ticks = '';
 for (let i = 0; i < 12; i += 1) {
+
 const a = (i * 30 * Math.PI) / 180;
 const r1 = 19.5;
 const r2 = i % 3 === 0 ? 24 : 22;
@@ -132,6 +138,7 @@ ${glintOval(cx, cy, 42, 44)}
 ${glintDot(238, 60)}
 </g>`;
 }
+
 function apronOnHook() {
   return `
 <g class="hot" data-hot="apron" tabindex="0" role="button" aria-label="An apron on a hook">
@@ -149,6 +156,7 @@ ${glintFrame(1190, 304, 82, 238, 16)}
 ${glintDot(1200, 314)}
 </g>`;
 }
+
 export function wallScene() {
   return `<g id="walls">${wallsAndFloor()}${fuseBox()}${floorProps()}${stoppedClock()}${apronOnHook()}</g>`;
 }

@@ -1,5 +1,6 @@
 // The plate cabinet: glass upper door, three-window dial lock, Plate IV, and bottles on top.
 import { label, glintFrame, glintDot } from './palette.js';
+
 function bottle(x, h, w, glassFill, capColor, tag) {
   const base = 216;
   const top = base - h;
@@ -12,6 +13,7 @@ function bottle(x, h, w, glassFill, capColor, tag) {
 <rect x="${x - w / 2 + 2}" y="${top + h * 0.4}" width="${w - 4}" height="${h * 0.4}" rx="1.5" fill="#ecd9b3" stroke="#5a3e20" stroke-width=".8"/>
 ${label(x, top + h * 0.4 + h * 0.4 * 0.66, tag, { size: 6.2, fill: '#2c1c13', font: 'type' })}`;
 }
+
 function bottles() {
   return `
 <g class="hot" data-hot="bottles" tabindex="0" role="button" aria-label="Bottles of developer, stop bath and fixer">
@@ -27,6 +29,7 @@ ${glintFrame(962, 172, 178, 50, 8)}
 ${glintDot(1150, 178)}
 </g>`;
 }
+
 function upperInterior() {
   return `
 <rect x="967" y="246" width="171" height="156" fill="#120b0c"/>
@@ -58,6 +61,7 @@ function upperInterior() {
 <rect x="1050" y="376" width="40" height="20" rx="1" fill="#3f2c1f" stroke="#180d0a" stroke-width="1"/>
 <rect x="1055" y="382" width="16" height="7" fill="#e6d2aa" opacity=".65"/>`;
 }
+
 function cabinetOpenBits() {
   return `
 <g id="cab-open">
@@ -66,7 +70,7 @@ function cabinetOpenBits() {
 <polygon points="1138,246 1154,240 1154,410 1138,402" fill="#2c1512" stroke="#5a3320" stroke-width="1.2"/>
 <line x1="1151" y1="243" x2="1151" y2="406" stroke="#8a5a3a" stroke-width="1" opacity=".5"/>
 <!-- Plate IV on the middle shelf -->
-<g class="hot" data-hot="plate" tabindex="0" role="button" aria-label="Plate IV on the middle shelf">
+<g id="plate-iv" class="hot" data-hot="plate" tabindex="0" role="button" aria-label="Plate IV on the middle shelf">
 <g transform="rotate(-2 1043 334)">
 <rect x="1014" y="318" width="58" height="32" rx="2" fill="url(#gGlassDark)" stroke="#8b96a2" stroke-width="1.3"/>
 <line x1="1020" y1="323.5" x2="1046" y2="323" stroke="#9fc0d8" stroke-width="1.3" opacity=".5"/>
@@ -79,6 +83,7 @@ ${glintDot(1078, 314)}
 </g>
 </g>`;
 }
+
 function cabinetClosedBits() {
   return `
 <g id="cab-closed">
@@ -92,6 +97,7 @@ function cabinetClosedBits() {
 <rect x="975" y="318" width="12" height="16" rx="2" fill="url(#gBrass)" stroke="#5c3d15" stroke-width="1"/>
 </g>`;
 }
+
 function dialLock() {
   const windows = [[1024, 'room-dial-d1'], [1048, 'room-dial-d2'], [1072, 'room-dial-d3']];
   return `
@@ -109,6 +115,7 @@ ${windows.map(([x, id]) => `<rect x="${x - 10}" y="424" width="20" height="28" r
     ${glintDot(1002, 414)}
   </g>`;
 }
+
 export function cabinetScene() {
 return `
   <defs>

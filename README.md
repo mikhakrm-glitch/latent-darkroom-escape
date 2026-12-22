@@ -28,7 +28,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 ## Layout
 
-- `game/index.html` — page shell; `game/styles.css` — layout, typography and motion; `game/assets/fonts/` — OFL/Apache fonts (licences beside them).
+- `game/index.html` — page shell; `game/styles.css` — layout, typography and motion; `game/assets/fonts/` — OFL/Apache fonts (licences beside them); `game/assets/developed-photo.svg` — the developed photograph, preloaded at boot.
 - `game/src/main.js` — boots the room, routes hotspots, runs the title/ending. `state.js` — the single source of truth; `puzzles.js` — the three locks' rules; `story.js` — captions and hint ladder; `audio.js` — Web Audio synthesis; `effects.js` — dust; `overlays.js` — close-up modal system; `inventory.js` — pockets; `hints.js` — stall-gated hint lamp; `shots.js` — deterministic `?shot=` poses for the four screenshots.
 - `game/src/room/` — the illustration, split by part: `palette.js` (palette, defs, helpers), `part-wall.js`, `part-door.js`, `part-obscura.js` (street scene reused by the close-up), `part-bench.js`, `part-cabinet.js`, `part-linen.js`, `build-room.js`.
 - `game/src/locks/` — one file per lock: `dial-lock.js`, `timer-lock.js`, `keypad-lock.js`, `projection-view.js`, `teststrip-view.js`, `plate-view.js` (the developed photograph).

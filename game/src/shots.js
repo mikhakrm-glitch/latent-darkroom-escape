@@ -1,12 +1,14 @@
 // Deterministic poses for the screenshots (?shot=cover|projection|dial|timer|developed|keypad|open).
 import { pose } from './state.js';
 import { EXPOSURE_SECONDS } from './puzzles.js';
+
 const BASE = () => ({
   started: true,
   startedAt: performance.now() - 431000,
   lastProgressAt: performance.now(),
   hintsUsed: 1,
 });
+
 export function takeShot(name, game) {
   const base = BASE();
   switch (name) {

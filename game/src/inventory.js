@@ -1,5 +1,6 @@
 // The pockets strip: what the room has given up; click an item to inspect it.
 import { state, onChange } from './state.js';
+
 const ITEMS = {
   'plate-exposed': {
     name: 'Plate IV',
@@ -12,6 +13,7 @@ const ITEMS = {
     icon: `<svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#ead7b1"/><rect x="6" y="8" width="48" height="44" fill="#f4e8cf" stroke="#6b4a26"/><rect x="10" y="12" width="40" height="34" fill="#cdb88f"/><rect x="13" y="15" width="9" height="28" fill="#6b5a44"/><text x="37" y="28" font-family="'Special Elite',monospace" font-size="10.5" fill="#c9231f" text-anchor="middle">7 4</text><text x="37" y="40" font-family="'Special Elite',monospace" font-size="10.5" fill="#c9231f" text-anchor="middle">1 9</text></svg>`,
   },
 };
+
 export function createInventory(game) {
   const root = document.getElementById('pockets');
   root.innerHTML = '<div class="pockets-label">What you<br>carry<small>POCKETS</small></div><div class="pockets-slots" id="slots"></div>';

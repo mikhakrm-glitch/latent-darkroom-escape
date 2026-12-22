@@ -6,6 +6,7 @@ import { obscuraScene } from './part-obscura.js';
 import { benchScene } from './part-bench.js';
 import { cabinetScene } from './part-cabinet.js';
 import { linenScene } from './part-linen.js';
+
 export function buildRoom(svg) {
   svg.innerHTML = [
     roomDefs(),

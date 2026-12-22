@@ -1,4 +1,5 @@
 // Dust motes drifting in the lamp's cone: deterministic seeded animation.
+
 function mulberry32(seed) {
   let a = seed >>> 0;
   return () => {
@@ -9,6 +10,7 @@ function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
 export function seedDust(svg) {
   const dust = svg.querySelector('#dust');
   if (!dust) return;

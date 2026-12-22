@@ -1,5 +1,7 @@
 // All sound is synthesized live with Web Audio: room tone, hardware, enlarger and an original music-box theme.
+
 const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
+
 export function createAudio() {
   let ctx = null, master = null, musicBus = null, muted = false, tone = null, themeNodes = [], themeTimer = null;
   const noiseCache = {};
@@ -89,7 +91,6 @@ export function createAudio() {
     g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.07, t0 + 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.1);
     o.connect(f).connect(g).connect(master); o.start(t0); vib.start(t0); o.stop(t0 + 1.2); vib.stop(t0 + 1.2);
   }
-  function drip() { voice({ freq: 900, dur: 0.12, gain: 0.06, slideTo: 2100 }); }
   const THEME = [
     [74, 0, 0.9, 1], [77, 1, 0.75, 1], [76, 2, 0.8, 1], [74, 3, 0.85, 1],
     [69, 4, 0.8, 2], [72, 6, 0.7, 1], [74, 7, 0.8, 1],
@@ -125,6 +126,6 @@ export function createAudio() {
     unlock() { if (!ensure()) return; if (ctx.state === 'suspended') ctx.resume().catch(() => {}); startRoomTone(); },
     setMuted(m) { muted = m; if (master) master.gain.setTargetAtTime(m ? 0 : 0.85, ctx.currentTime, 0.05); },
     isMuted() { return muted; },
-    click, hover, pickup, ratchet, dialTick, latch, error, flip, expose, bell, doorBolt, creak, drip, playTheme, stopTheme,
+    click, hover, pickup, ratchet, dialTick, latch, error, flip, expose, bell, doorBolt, creak, playTheme, stopTheme,
   };
 }

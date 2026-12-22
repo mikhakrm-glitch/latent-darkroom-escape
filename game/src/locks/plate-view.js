@@ -1,6 +1,7 @@
 // Plate IV in its sleeve and the developed photograph (assets/developed-photo.svg, preloaded at boot).
 import { SAY } from '../story.js';
-export function exposedPlateSVG() {
+
+function exposedPlateSVG() {
   return `
 <svg viewBox="0 0 320 240" width="440" role="img" aria-label="Plate IV, an exposed glass plate lying in its paper sleeve">
 <rect x="6" y="6" width="308" height="228" rx="4" fill="#e7d4ad" stroke="#6b4a26" stroke-width="1.5"/>
@@ -19,17 +20,27 @@ export function exposedPlateSVG() {
 <text x="22" y="222" font-family="'Special Elite', monospace" font-size="11" fill="#6b4a26" letter-spacing=".6">The Obscura Darkroom · plate sleeve no. 4</text>
 </svg>`;
 }
-// The developed photograph drawn in assets/developed-photo.svg, preloaded once at boot.
+
+// The developed photograph lives in assets/developed-photo.svg; fetch it once at boot so
+// every close-up that shows it can build its markup synchronously.
+
 let photoSvg = '<svg viewBox="0 0 500 400"></svg>';
+
 export async function loadPlateArt() {
-try {
-const res = await fetch('./assets/developed-photo.svg');
-if (res.ok) photoSvg = await res.text();
-} catch { /* the sleeve still shows; the plate keeps its secret */ }
+  try {
+    const res = await fetch('./assets/developed-photo.svg');
+    if (res.ok) photoSvg = await res.text();
+  } catch {
+    // Keep the empty frame: the sleeve still shows, the plate keeps its secret.
+  }
 }
-export function developedPhotoSVG() {
-return photoSvg;
+
+function developedPhotoSVG() {
+  return photoSvg;
 }
+
+/** The reveal block shared by the timer's expose sequence and the developed-plate close-up. */
+
 export function developedStageHTML({ keepButton = true } = {}) {
   return `
 <div class="develop-stage">
@@ -38,17 +49,22 @@ export function developedStageHTML({ keepButton = true } = {}) {
 ${keepButton ? '<button class="btn-brass btn-keep" type="button">Keep the plate</button>' : ''}
 </div>`;
 }
+
+/** Wire the "Keep the plate" button of a develop stage to pocket the print and step back. */
+
 export function wireDevelopStage(body, api, game) {
   const keep = body.querySelector('.btn-keep');
-  if (keep) {
-    keep.addEventListener('click', () => {
-      game.audio.pickup();
-      api.close();
-      game.say(SAY.developed);
-    });
-  }
+  if (!keep) return;
+  keep.addEventListener('click', () => {
+    game.audio.pickup();
+    api.close();
+    game.say(SAY.developed);
+  });
 }
-export function plateExposedView(game) {
+
+/** Overlay builder: inspect the exposed plate from the pocket. */
+
+export function plateExposedView() {
   return {
     title: 'Plate IV',
     sub: 'An exposed glass plate in its paper sleeve. The warning is underlined twice.',
@@ -60,7 +76,10 @@ export function plateExposedView(game) {
 </div>`,
   };
 }
-export function developedView(game) {
+
+/** Overlay builder: look again at what the developed plate remembers. */
+
+export function developedView() {
   return {
     title: 'Plate IV — Developed',
     sub: 'What the plate remembers.',

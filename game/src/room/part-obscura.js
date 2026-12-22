@@ -1,6 +1,7 @@
 // The camera obscura: projection sheet (streetScene, reused by the close-up) and the brass-lensed box.
 import { label, glintFrame, glintDot } from './palette.js';
-export function streetScene(uid) {
+
+function streetScene(uid) {
   const sw = 33.67;
   const bw = 38.33;
   let stripes = '';
@@ -108,9 +109,11 @@ ${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<circle cx="${50 + i * 29.5}" cy="153" r=
   <!-- projection vignette -->
   <rect x="0" y="0" width="300" height="256" fill="url(#${uid}vig)"/>`;
 }
+
 export function streetSceneGroup(uid, upsideDown = false) {
 return `<g class="proj-scene${upsideDown ? ' upside-down' : ''}">${streetScene(uid)}</g>`;
 }
+
 function projectionSheet() {
 return `
   <defs>
@@ -144,6 +147,7 @@ return `
     ${glintDot(802, 60)}
   </g>`;
 }
+
 function obscuraRig() {
 return `
   <g id="obscura-rig">
@@ -204,6 +208,7 @@ ${glintDot(320, 294)}
 </g>
 </g>`;
 }
+
 export function obscuraScene() {
   return `<g id="obscura">${projectionSheet()}${obscuraRig()}</g>`;
 }

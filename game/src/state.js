@@ -1,13 +1,17 @@
 // The single source of truth for the room; every action validates via puzzles.js and emits changes.
 import { checkCabinet, judgeExposure, checkDoor, DIAL_WHEELS, TIMER_MAX } from './puzzles.js';
+
 const listeners = new Set();
+
 export function onChange(fn) {
   listeners.add(fn);
   return () => listeners.delete(fn);
 }
+
 function emit(type, detail) {
   for (const fn of [...listeners]) fn(type, detail);
 }
+
 export const state = {
   started: false,
   ended: false,
@@ -25,6 +29,7 @@ export const state = {
   hintsUsed: 0,
   lastProgressAt: 0,
 };
+
 export function phase() {
   if (state.ended) return 'ended';
   if (state.plateDeveloped) return 'door';
@@ -33,16 +38,19 @@ export function phase() {
   if (state.projectionInverted) return 'open-cabinet';
   return 'find-number';
 }
+
 function markProgress() {
   state.lastProgressAt = performance.now();
   emit('progress');
 }
+
 export function begin() {
   state.started = true;
   state.startedAt = performance.now();
   state.lastProgressAt = performance.now();
   emit('begin');
 }
+
 export function flipProjection() {
   if (state.projectionInverted) return false;
   state.projectionInverted = true;
@@ -50,14 +58,17 @@ export function flipProjection() {
   emit('projection');
   return true;
 }
+
 export function turnWheel(index, delta) {
   state.dialDigits[index] = (state.dialDigits[index] + delta + 10) % 10;
   emit('dial');
 }
+
 export function setWheel(index, value) {
   state.dialDigits[index] = ((value % 10) + 10) % 10;
   emit('dial');
 }
+
 export function tryCabinet() {
   if (state.cabinetUnlocked) return true;
   if (!checkCabinet(state.dialDigits)) {
@@ -69,6 +80,7 @@ export function tryCabinet() {
   emit('cabinet');
   return true;
 }
+
 export function takePlate() {
   if (!state.cabinetUnlocked || state.plateTaken) return false;
   state.plateTaken = true;
@@ -77,9 +89,7 @@ export function takePlate() {
   emit('inventory', { added: 'plate-exposed' });
   return true;
 }
-export function hasItem(id) {
-  return state.inventory.includes(id);
-}
+
 export function putPlateInTray() {
   if (!state.plateTaken || state.plateInTray || state.plateDeveloped) return false;
   state.plateInTray = true;
@@ -87,10 +97,12 @@ export function putPlateInTray() {
   emit('tray');
   return true;
 }
+
 export function setTimer(seconds) {
   state.timerSeconds = Math.max(0, Math.min(TIMER_MAX, Math.round(seconds)));
   emit('timer');
 }
+
 export function expose() {
   if (state.plateDeveloped) return { ok: false, verdict: 'done' };
   if (!state.plateInTray) {
@@ -111,22 +123,26 @@ export function expose() {
   emit('developed');
   return result;
 }
+
 export function pressKeypad(digit) {
   if (state.keypadSolved || state.keypadEntry.length >= 4) return state.keypadEntry.length;
   state.keypadEntry += digit;
   emit('keypad');
   return state.keypadEntry.length;
 }
+
 export function backspaceKeypad() {
   if (state.keypadSolved) return;
   state.keypadEntry = state.keypadEntry.slice(0, -1);
   emit('keypad');
 }
+
 export function clearKeypad() {
   if (state.keypadSolved) return;
   state.keypadEntry = '';
   emit('keypad');
 }
+
 export function tryDoor() {
   if (state.keypadSolved) return true;
   if (!checkDoor(state.keypadEntry)) {
@@ -140,6 +156,7 @@ export function tryDoor() {
   emit('door');
   return true;
 }
+
 export function pose(patch) {
   Object.assign(state, patch);
   if (patch.startedAt === undefined && state.started) state.startedAt = performance.now() - 7 * 60 * 1000;

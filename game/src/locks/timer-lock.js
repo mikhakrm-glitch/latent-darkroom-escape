@@ -2,6 +2,7 @@
 import { TIMER_MAX, timerAngle } from '../puzzles.js';
 import { SAY } from '../story.js';
 import { developedStageHTML, wireDevelopStage } from './plate-view.js';
+
 function dialMarkup() {
   let marks = '';
   for (let v = 0; v <= TIMER_MAX; v += 1) {
@@ -18,7 +19,8 @@ function dialMarkup() {
   }
   return marks;
 }
-export function timerLockView(game, opts = {}) {
+
+export function timerLockView(game) {
   const { state } = game;
   let busy = state.plateDeveloped;
   let dragId = null;
@@ -112,7 +114,7 @@ ${dialMarkup()}
         slot.hidden = false;
         const frame = slot.querySelector('.develop-frame');
         const caption = slot.querySelector('.develop-caption');
-        if (!animate || still || opts.instant) {
+        if (!animate || still) {
           caption.classList.add('show');
           return;
         }

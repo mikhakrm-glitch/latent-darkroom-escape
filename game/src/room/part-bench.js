@@ -1,5 +1,6 @@
 // The workbench: three trays, the pinned test strip, the enlarger and its EXPOSE timer dial.
 import { label, glintFrame, glintDot } from './palette.js';
+
 function timerTicks(cx, cy) {
   let out = '';
   for (let v = 0; v <= 20; v += 1) {
@@ -11,6 +12,7 @@ function timerTicks(cx, cy) {
   }
   return out;
 }
+
 function testStrip() {
   const strips = [
     { x: 510, lbl: '9s', ghost: 0.28, shape: 0.16 },
@@ -37,6 +39,7 @@ ${glintFrame(480, 374, 162, 74, 8)}
 ${glintDot(642, 380)}
 </g>`;
 }
+
 function tray(x, liquid, name, extra = '') {
   return `
 <g>
@@ -51,6 +54,7 @@ ${extra}
 ${label(x, 486.6, name, { size: 8, fill: '#2c1c13', font: 'type', spacing: 0.6 })}
 </g>`;
 }
+
 function trays() {
   return `
 <g class="hot" data-hot="tray" tabindex="0" role="button" aria-label="Three developing trays">
@@ -78,6 +82,7 @@ ${glintFrame(482, 434, 280, 62, 10)}
 ${glintDot(766, 440)}
 </g>`;
 }
+
 function benchBody() {
   return `
 <ellipse cx="690" cy="640" rx="242" ry="16" fill="#000" opacity=".35"/>
@@ -103,6 +108,7 @@ function benchBody() {
 <ellipse cx="713" cy="473" rx="50" ry="6" fill="#0a0504" opacity=".45"/>
 <ellipse cx="852" cy="460" rx="50" ry="7" fill="#0a0504" opacity=".45"/>`;
 }
+
 function enlarger() {
   const cx = 851;
   const cy = 407;
@@ -159,6 +165,7 @@ ${glintFrame(810, 374, 82, 72, 10)}
 ${glintDot(894, 378)}
 </g>`;
 }
+
 export function benchScene() {
   return `<g id="bench">${testStrip()}${benchBody()}${trays()}${enlarger()}</g>`;
 }

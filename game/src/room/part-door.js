@@ -1,5 +1,6 @@
 // The iron door: architrave, stencilled planks, straps, peephole, handle and brass keypad.
 import { label, glintFrame, glintDot, rivets } from './palette.js';
+
 function doorLeaf() {
   return `
 <rect x="116" y="132" width="182" height="440" rx="2" fill="url(#gDoorWood)" stroke="#0d0606" stroke-width="2.2"/>
@@ -42,6 +43,7 @@ ${rivets(132, 522, 288, 26, 2.6, '#5e4d42')}
 <!-- scuffs -->
 <path d="M132 494 q 22 -10 40 0 q 18 9 36 0 M198 142 q 14 8 28 2 M126 300 q 16 10 34 4" stroke="#150a09" stroke-width="1.6" fill="none" opacity=".55"/>`;
 }
+
 function keypad() {
   const keys = [['1', 244, 373], ['2', 262, 373], ['3', 280, 373], ['4', 244, 383.4], ['5', 262, 383.4], ['6', 280, 383.4], ['7', 244, 393.8], ['8', 262, 393.8], ['9', 280, 393.8], ['C', 244, 404.2], ['0', 262, 404.2], ['✓', 280, 404.2]];
   let keysOut = '';
@@ -66,6 +68,7 @@ ${glintFrame(222, 310, 80, 114, 12)}
 ${glintDot(298, 314)}
 </g>`;
 }
+
 function doorOpen() {
 return `
 <g id="door-open" aria-hidden="true">
@@ -76,6 +79,7 @@ return `
 <circle cx="250" cy="330" r="60" fill="#fff" opacity=".35" filter="url(#fSoft)"/>
 </g>`;
 }
+
 function lightRays() {
 return `
 <g id="door-light-rays" aria-hidden="true">
@@ -83,6 +87,7 @@ return `
 <polygon points="150,572 264,572 330,720 104,720" fill="#fff2d8" opacity=".22"/>
 </g>`;
 }
+
 export function doorScene() {
 return `
 <g id="doorway">

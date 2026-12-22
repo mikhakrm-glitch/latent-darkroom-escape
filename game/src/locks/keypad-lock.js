@@ -1,6 +1,8 @@
 // Lock 3 — the brass door keypad (7419, the number only the developed plate remembers).
 import { SAY } from '../story.js';
+
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'OK'];
+
 export function keypadLockView(game) {
   const { state } = game;
   let solved = state.keypadSolved;
@@ -27,13 +29,17 @@ ${[0, 1, 2, 3].map((i) => `<div class="kp-cell" data-cell="${i}"></div>`).join('
         <p class="lock-msg"></p>
       </div>`,
 onMount(body, api) {
+
 const cells = [...body.querySelectorAll('.kp-cell')];
 const led = body.querySelector('#kp-led');
 const display = body.querySelector('#kp-display');
 const keys = [...body.querySelectorAll('.keypad-key')];
+
 const paint = () => {
+
 const entry = state.keypadEntry;
 cells.forEach((cell, i) => {
+
 const ch = entry[i] || '';
 if (cell.textContent !== ch) {
 cell.textContent = ch;
@@ -45,6 +51,7 @@ cell.classList.add('filled');
 }
 });
 };
+
 const attempt = () => {
 if (solved || checking) return;
 if (state.keypadEntry.length < 4) {
@@ -77,6 +84,7 @@ paint();
 }, 520);
 }
 };
+
 const press = (key) => {
 if (solved || checking) return;
 if (key === 'C') {
@@ -90,6 +98,7 @@ if (key === 'OK') {
 attempt();
 return;
 }
+
 const len = game.pressKeypad(key);
 game.audio.dialTick();
 api.msg('');
@@ -103,6 +112,7 @@ attempt();
 }
 };
 body.addEventListener('click', (event) => {
+
 const key = event.target.closest('.keypad-key');
 if (key) press(key.dataset.key);
 });

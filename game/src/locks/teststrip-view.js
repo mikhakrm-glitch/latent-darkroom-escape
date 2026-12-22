@@ -1,13 +1,15 @@
 // Close-up of the test strip: four exposures, one ringed in red wax pencil (13 sec).
+
 const CARDS = [
   { label: '9 sec', ghost: 0.22, shape: 0.14, tilt: -1.6 },
   { label: '11 sec', ghost: 0.4, shape: 0.28, tilt: 1.2 },
   { label: '13 sec', ghost: 0.62, shape: 0.5, tilt: -0.8, ring: true },
   { label: '15 sec', ghost: 0.84, shape: 0.62, tilt: 1.8 },
 ];
+
 export function testStripView() {
   const cards = CARDS.map((c) => `
-<div class="strip-card ${c.ring ? 'circled' : ''}" style="--tilt:${c.tilt}deg">
+<div class="strip-card" style="--tilt:${c.tilt}deg">
 <svg viewBox="0 0 100 132" aria-hidden="true">
 <rect x="1" y="1" width="98" height="130" rx="2" fill="#efe0c0" stroke="#6b4a26" stroke-opacity=".5"/>
 <rect x="9" y="10" width="82" height="96" fill="#a8906a" opacity="${c.ghost}"/>

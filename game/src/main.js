@@ -4,7 +4,7 @@ import { seedDust } from './effects.js';
 import { createAudio } from './audio.js';
 import { createInventory } from './inventory.js';
 import { createHints } from './hints.js';
-import { mountOverlays, registerOverlay, isOverlayOpen, closeOverlay } from './overlays.js';
+import { mountOverlays, registerOverlay, isOverlayOpen } from './overlays.js';
 import * as S from './state.js';
 import { SAY, INTRO, formatClock } from './story.js';
 import { timerAngle } from './puzzles.js';
@@ -21,6 +21,7 @@ const state = S.state;
 let sayTimer = null;
 let openOverlayCtrl = null;
 let hints = null;
+
 function say(text, { hold = 5600 } = {}) {
   const el = $('caption');
   el.textContent = text;
@@ -31,6 +32,7 @@ function say(text, { hold = 5600 } = {}) {
     sayTimer = setTimeout(() => el.classList.remove('show'), ms);
   }
 }
+
 function refresh() {
   const room = $('room');
   room.classList.toggle('inverted', state.projectionInverted);
@@ -60,6 +62,7 @@ function refresh() {
   const obscuraLed = room.querySelector('#obscura-led');
   if (obscuraLed) obscuraLed.classList.toggle('green', state.projectionInverted);
 }
+
 function doorOpens() {
   if (document.body.classList.contains('door-open')) return;
   document.body.classList.add('door-open');
@@ -68,6 +71,7 @@ function doorOpens() {
   say(SAY.doorOpens, { hold: 1800 });
   setTimeout(showEnding, 2500);
 }
+
 function showEnding() {
   const el = $('ending');
   const elapsed = formatClock(performance.now() - (state.startedAt || performance.now()));
@@ -76,6 +80,7 @@ function showEnding() {
   audio.stopTheme();
   audio.playTheme('ending');
 }
+
 function handleHot(id) {
   switch (id) {
     case 'obscura':
@@ -152,6 +157,7 @@ function handleHot(id) {
       break;
   }
 }
+
 const game = {
   state,
   phase: S.phase,
@@ -160,7 +166,6 @@ const game = {
   refresh,
   onChange: S.onChange,
   openOverlay: (name, opts) => openOverlayCtrl.open(name, game, opts),
-  closeOverlay,
   doorOpens,
   setCaption: (text) => {
     clearTimeout(sayTimer);
@@ -172,16 +177,14 @@ const game = {
   turnWheel: S.turnWheel,
   setWheel: S.setWheel,
   tryCabinet: S.tryCabinet,
-  takePlate: S.takePlate,
-  putPlateInTray: S.putPlateInTray,
   setTimer: S.setTimer,
   expose: S.expose,
   pressKeypad: S.pressKeypad,
   backspaceKeypad: S.backspaceKeypad,
   clearKeypad: S.clearKeypad,
   tryDoor: S.tryDoor,
-  begin: S.begin,
 };
+
 function begin() {
   if (state.started) return;
   document.body.classList.add('playing');
@@ -199,6 +202,7 @@ function begin() {
   refresh();
   hints?.sync();
 }
+
 function fit() {
   const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
   document.documentElement.style.setProperty('--scale', String(Math.max(0.3, scale)));
@@ -233,6 +237,7 @@ S.onChange((type) => {
   refresh();
   if (type === 'projection') say(SAY.obscuraUp);
 });
+
 const roomEl = $('room');
 roomEl.addEventListener('click', (event) => {
   if (!state.started || state.ended || isOverlayOpen()) return;
@@ -247,6 +252,7 @@ roomEl.addEventListener('keydown', (event) => {
   if (!state.started || state.ended || isOverlayOpen()) return;
   handleHot(hot.dataset.hot);
 });
+
 let lastHover = 0;
 roomEl.addEventListener('pointerover', (event) => {
   const hot = event.target.closest?.('[data-hot]');
@@ -278,6 +284,7 @@ $('btnAgain').addEventListener('click', () => location.reload());
 window.addEventListener('resize', fit);
 fit();
 refresh();
+
 const shot = new URLSearchParams(location.search).get('shot');
 if (shot) {
   document.body.classList.add('shot', 'playing');

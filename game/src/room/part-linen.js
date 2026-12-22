@@ -1,5 +1,6 @@
 // The red safelight, the drying line with three prints, film strips, and the room's light shafts.
 import { glintOval, glintFrame, glintDot } from './palette.js';
+
 function safelight() {
   return `
 <g class="hot" data-hot="lamp" tabindex="0" role="button" aria-label="The red safelight">
@@ -31,6 +32,7 @@ ${glintOval(884, 80, 48, 42)}
 ${glintDot(836, 52)}
 </g>`;
 }
+
 function printCard(x, y, w, h, rot, kind) {
   const ix = x + 5;
   const iy = y + 5;
@@ -68,6 +70,7 @@ ${art}
 <line x1="${cx - 3}" y1="${y + 1}" x2="${cx + 3}" y2="${y + 1}" stroke="#7a5a30" stroke-width="1"/>
 </g>`;
 }
+
 function filmStrip(x, y, len, rot) {
   let holes = '';
   for (let i = 0; i < len; i += 7) holes += `<rect x="${x - 3}" y="${y + 5 + i}" width="1.7" height="3.2"/><rect x="${x + 1.4}" y="${y + 5 + i}" width="1.7" height="3.2"/>`;
@@ -82,6 +85,7 @@ function filmStrip(x, y, len, rot) {
 <rect x="${x - 3.4}" y="${y - 8}" width="6.8" height="13" rx="2" fill="#c9a36a" stroke="#5a3e20" stroke-width=".8"/>
 </g>`;
 }
+
 function dryingLine() {
   return `
 <g class="hot" data-hot="prints" tabindex="0" role="button" aria-label="Prints and film strips clipped to a drying line">
@@ -98,6 +102,7 @@ ${glintFrame(962, 64, 242, 108, 10)}
 ${glintDot(1214, 92)}
 </g>`;
 }
+
 export function linenScene() {
   return `
 <g id="linen">

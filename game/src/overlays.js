@@ -1,93 +1,82 @@
-// One lock close-up at a time: a modal system with a builder registry.
+// One lock close-up at a time: a modal panel built by the lock's own builder (game/src/locks/).
+// A builder is called as build(game, opts) and returns { title, sub?, panelClass?, html, onMount?(body, api) }.
+// onMount may return { keydown(event) } for keys while the close-up is open; Esc or the backdrop steps back.
+
 const builders = new Map();
 let active = null;
 let root = null;
+
 export function registerOverlay(name, builder) {
   builders.set(name, builder);
 }
+
 export function isOverlayOpen() {
   return active !== null;
 }
-export function openOverlay(name, game, opts = {}) {
+
+function openOverlay(name, game, opts) {
   const builder = builders.get(name);
   if (!builder || !root) return;
-  if (active) {
-    active.spec.onClose?.();
-    window.removeEventListener('keydown', active.onKey, true);
-    active = null;
-  }
+  if (active) closeOverlay();
   const spec = builder(game, opts);
   root.hidden = false;
   root.innerHTML = `
-<div class="overlay-backdrop"></div>
-<div class="overlay-panel ${spec.panelClass || ''}" role="dialog" aria-modal="true" aria-label="${escapeAttr(spec.title)}">
-<button class="overlay-close" type="button" aria-label="Step back">step back ×</button>
-<h2 class="overlay-title">${spec.title}</h2>
-${spec.sub ? `<p class="overlay-sub">${spec.sub}</p>` : ''}
+    <div class="overlay-backdrop"></div>
+    <div class="overlay-panel ${spec.panelClass || ''}" role="dialog" aria-modal="true" aria-label="${escapeAttr(spec.title)}">
+      <button class="overlay-close" type="button" aria-label="Step back">step back ×</button>
+      <h2 class="overlay-title">${spec.title}</h2>
+      ${spec.sub ? `<p class="overlay-sub">${spec.sub}</p>` : ''}
       <div class="overlay-body">${spec.html || ''}</div>
     </div>`;
-const panel = root.querySelector('.overlay-panel');
-const body = root.querySelector('.overlay-body');
-const api = {
-name,
-game,
-el: body,
-panel,
-close: closeOverlay,
-msg(text, kind = '') {
-let el = body.querySelector('.lock-msg');
-if (!el) {
-el = document.createElement('p');
-el.className = 'lock-msg';
-body.appendChild(el);
+  const body = root.querySelector('.overlay-body');
+  const api = {
+    close: closeOverlay,
+    msg(text, kind = '') {
+      let el = body.querySelector('.lock-msg');
+      if (!el) {
+        el = document.createElement('p');
+        body.appendChild(el);
+      }
+      el.textContent = text || '';
+      el.className = `lock-msg ${kind}`.trim();
+    },
+  };
+  const handlers = spec.onMount?.(body, api);
+  const keyHandler = typeof handlers?.keydown === 'function' ? handlers.keydown : null;
+  const onKey = (event) => {
+    if (!active) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      closeOverlay();
+      return;
+    }
+    if (active.keyHandler?.(event)) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  };
+  active = { onKey, keyHandler };
+  window.addEventListener('keydown', onKey, true);
+  root.querySelector('.overlay-backdrop').addEventListener('click', closeOverlay);
+  root.querySelector('.overlay-close').addEventListener('click', closeOverlay);
 }
-el.textContent = text || '';
-el.className = `lock-msg ${kind}`.trim();
-},
-reopen(nextName, nextOpts) {
-openOverlay(nextName, game, nextOpts);
-},
-};
-const handlers = spec.onMount?.(body, api);
-const keyHandler = handlers && typeof handlers.keydown === 'function' ? handlers.keydown : spec.keydown || null;
-const onKey = (event) => {
-if (!active) return;
-if (event.key === 'Escape' && active.spec.allowEscape !== false) {
-event.preventDefault();
-event.stopPropagation();
-closeOverlay();
-return;
+
+function closeOverlay() {
+  if (!active) return;
+  window.removeEventListener('keydown', active.onKey, true);
+  active = null;
+  root.hidden = true;
+  root.innerHTML = '';
 }
-if (active.keyHandler) {
-const handled = active.keyHandler(event, active.api);
-if (handled) {
-event.preventDefault();
-event.stopPropagation();
-}
-}
-};
-active = { name, spec, api, onKey, keyHandler };
-window.addEventListener('keydown', onKey, true);
-root.querySelector('.overlay-backdrop')?.addEventListener('click', () => {
-if (active && active.spec.lockBackdrop !== true) closeOverlay();
-});
-root.querySelector('.overlay-close')?.addEventListener('click', () => closeOverlay());
-}
-export function closeOverlay() {
-if (!active) return;
-const { spec, onKey } = active;
-window.removeEventListener('keydown', onKey, true);
-active = null;
-spec.onClose?.();
-if (root) {
-root.hidden = true;
-root.innerHTML = '';
-}
-}
+
+/** Attach the overlay root element; returns the controller the game keeps. */
+
 export function mountOverlays(element) {
-root = element;
-return { open: (name, game, opts) => openOverlay(name, game, opts), close: closeOverlay, isOpen: isOverlayOpen };
+  root = element;
+  return { open: (name, game, opts) => openOverlay(name, game, opts) };
 }
+
 function escapeAttr(s) {
-return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 }
