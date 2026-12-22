@@ -40,6 +40,11 @@ ${rivets(132, 522, 288, 26, 2.6, '#5e4d42')}
 <rect x="274" y="452" width="34" height="9" rx="4.5" fill="url(#gBrass)" stroke="#5c3d15" stroke-width="1.4"/>
 <circle cx="308" cy="456.5" r="6.5" fill="url(#gBrassRound)" stroke="#5c3d15" stroke-width="1.2"/>
 <circle cx="306" cy="454.5" r="1.8" fill="#fff0c8" opacity=".6"/>
+<!-- tally scratches left on the door: someone counted nights -->
+<g stroke="#d8b894" stroke-width="1.1" opacity=".16" stroke-linecap="round">
+<path d="M204 424 l-2 20 M209 423 l-2 20 M214 424 l-2 20 M219 423 l-2 20 M201 432 l20 -5"/>
+<path d="M203 450 l-2 18 M208 450 l-2 18 M213 450 l-2 18 M200 457 l17 -5"/>
+</g>
 <!-- scuffs -->
 <path d="M132 494 q 22 -10 40 0 q 18 9 36 0 M198 142 q 14 8 28 2 M126 300 q 16 10 34 4" stroke="#150a09" stroke-width="1.6" fill="none" opacity=".55"/>`;
 }
@@ -53,6 +58,7 @@ function keypad() {
   }
   return `
 <g class="hot" data-hot="keypad" tabindex="0" role="button" aria-label="The door keypad">
+<ellipse cx="262" cy="368" rx="60" ry="70" fill="url(#gLockGlow)"/>
 <rect x="228" y="316" width="68" height="104" rx="7" fill="#140b08" opacity=".6"/>
 <rect x="230" y="318" width="64" height="100" rx="6" fill="url(#gBrass)" stroke="#5c3d15" stroke-width="1.8"/>
 <rect x="234" y="322" width="56" height="92" rx="4" fill="none" stroke="#fff0c8" stroke-opacity=".35" stroke-width="1"/>

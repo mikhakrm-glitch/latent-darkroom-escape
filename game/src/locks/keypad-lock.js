@@ -38,6 +38,7 @@ const keys = [...body.querySelectorAll('.keypad-key')];
 const paint = () => {
 
 const entry = state.keypadEntry;
+led.classList.toggle('amber', entry.length === 4 && !solved);
 cells.forEach((cell, i) => {
 
 const ch = entry[i] || '';

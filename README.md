@@ -8,7 +8,7 @@
 
 - **One room in a single frame**: iron door with a brass keypad, camera obscura and projection sheet, workbench with three developing trays, enlarger with an EXPOSE timer dial, plate cabinet with a three-window dial, drying line and red safelight.
 - **Three locks**: the cabinet dial (612, read off the street once the obscura's lens turns it right-side up), the enlarger timer (13 seconds, ringed in red on the pinned test strip), and the door keypad (7419, legible only on the developed plate).
-- **A clue hidden in plain sight** and **an inventory** ("What you carry") along the bottom edge.
+- **A clue hidden in plain sight** and **an inventory** ("What you carry") along the bottom edge: a red wax pencil in the apron's pocket (its close-up teaches why red ink vanishes under a red lamp), Plate IV, and the developed plate.
 - **A hint lamp** that only wakes once the room has stalled for 45 seconds.
 
 ## Run it
@@ -29,9 +29,9 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ## Layout
 
 - `game/index.html` — page shell; `game/styles.css` — layout, typography and motion; `game/assets/fonts/` — OFL/Apache fonts (licences beside them); `game/assets/developed-photo.svg` — the developed photograph, preloaded at boot.
-- `game/src/main.js` — boots the room, routes hotspots, runs the title/ending. `state.js` — the single source of truth; `puzzles.js` — the three locks' rules; `story.js` — captions and hint ladder; `audio.js` — Web Audio synthesis; `effects.js` — dust; `overlays.js` — close-up modal system; `inventory.js` — pockets; `hints.js` — stall-gated hint lamp; `shots.js` — deterministic `?shot=` poses for the four screenshots.
+- `game/src/main.js` — boots the room, routes hotspots, runs the title/ending. `state.js` — the single source of truth; `puzzles.js` — the three locks' rules; `story.js` — captions and hint ladder; `audio.js` — Web Audio synthesis; `art-assets.js` — preloads the static SVG art from `assets/`; `effects.js` — dust and pickup animations; `overlays.js` — close-up modal system; `inventory.js` — pockets; `hints.js` — stall-gated hint lamp; `shots.js` — deterministic `?shot=` poses.
 - `game/src/room/` — the illustration, split by part: `palette.js` (palette, defs, helpers), `part-wall.js`, `part-door.js`, `part-obscura.js` (street scene reused by the close-up), `part-bench.js`, `part-cabinet.js`, `part-linen.js`, `build-room.js`.
-- `game/src/locks/` — one file per lock: `dial-lock.js`, `timer-lock.js`, `keypad-lock.js`, `projection-view.js`, `teststrip-view.js`, `plate-view.js` (the developed photograph).
+- `game/src/locks/` — one file per lock or close-up: `dial-lock.js`, `timer-lock.js`, `keypad-lock.js`, `projection-view.js`, `teststrip-view.js`, `plate-view.js` (the plates), `pencil-view.js` (the wax pencil).
 
 ---
 

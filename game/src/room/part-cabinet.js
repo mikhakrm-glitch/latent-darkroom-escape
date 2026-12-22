@@ -103,6 +103,7 @@ function dialLock() {
   return `
 <g class="hot" data-hot="cabinet" tabindex="0" role="button" aria-label="The plate cabinet’s three-window brass dial">
 <rect x="1000" y="416" width="110" height="46" rx="7" fill="#120a08" opacity=".55"/>
+<ellipse cx="1054" cy="439" rx="76" ry="50" fill="url(#gLockGlow)"/>
 <rect x="1002" y="418" width="106" height="42" rx="6" fill="url(#gBrass)" stroke="#5c3d15" stroke-width="1.7"/>
 <rect x="1006" y="422" width="98" height="34" rx="4" fill="none" stroke="#fff0c8" stroke-opacity=".35" stroke-width="1"/>
 ${windows.map(([x, id]) => `<rect x="${x - 10}" y="424" width="20" height="28" rx="2.5" fill="#150d0a" stroke="#5c3d15" stroke-width="1.3"/><text id="${id}" x="${x}" y="446.5" font-family="'Special Elite', monospace" font-size="20" fill="#f3e2bd" text-anchor="middle">0</text>`).join('')}

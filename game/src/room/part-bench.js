@@ -149,6 +149,7 @@ function enlarger() {
 </g>
 <!-- timer control box -->
 <g class="hot" data-hot="timer" tabindex="0" role="button" aria-label="The enlarger’s expose timer dial">
+<ellipse cx="851" cy="410" rx="54" ry="50" fill="url(#gLockGlow)"/>
 <rect x="816" y="380" width="70" height="60" rx="7" fill="#2b1512" stroke="#6e4a1c" stroke-width="1.8"/>
 <rect x="816" y="380" width="70" height="60" rx="7" fill="url(#pHatchFine)" opacity=".3"/>
 <circle cx="821" cy="385" r="1.8" fill="#d6a14b"/><circle cx="881" cy="385" r="1.8" fill="#d6a14b"/>

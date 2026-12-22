@@ -1,5 +1,5 @@
 // Assembles the room SVG from its parts, back to front.
-import { roomDefs } from './palette.js';
+import { roomDefs } from '../art-assets.js';
 import { wallScene } from './part-wall.js';
 import { doorScene } from './part-door.js';
 import { obscuraScene } from './part-obscura.js';

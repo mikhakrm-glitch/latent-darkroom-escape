@@ -1,6 +1,6 @@
 // LATENT — a darkroom escape. Boots the room, mirrors state into the DOM, routes hotspots, runs title and ending.
 import { buildRoom } from './room/build-room.js';
-import { seedDust } from './effects.js';
+import { seedDust, flyPickup } from './effects.js';
 import { createAudio } from './audio.js';
 import { createInventory } from './inventory.js';
 import { createHints } from './hints.js';
@@ -13,7 +13,9 @@ import { testStripView } from './locks/teststrip-view.js';
 import { dialLockView } from './locks/dial-lock.js';
 import { timerLockView } from './locks/timer-lock.js';
 import { keypadLockView } from './locks/keypad-lock.js';
-import { plateExposedView, developedView, loadPlateArt } from './locks/plate-view.js';
+import { plateExposedView, developedView, } from './locks/plate-view.js';
+import { loadAssets } from './art-assets.js';
+import { pencilView } from './locks/pencil-view.js';
 import { takeShot } from './shots.js';
 const $ = (id) => document.getElementById(id);
 const audio = createAudio();
@@ -40,6 +42,7 @@ function refresh() {
   room.classList.toggle('plate-taken', state.plateTaken);
   room.classList.toggle('plate-in-tray', state.plateInTray);
   room.classList.toggle('plate-developed', state.plateDeveloped);
+  room.classList.toggle('pencil-taken', state.pencilTaken);
   room.classList.toggle('door-open', state.keypadSolved);
   const canvas = room.querySelector('#room-canvas .proj-scene');
   if (canvas) canvas.classList.toggle('upside-down', !state.projectionInverted);
@@ -58,7 +61,10 @@ function refresh() {
     }
   }
   const roomLed = room.querySelector('.kp-room-led');
-  if (roomLed) roomLed.classList.toggle('green', state.keypadSolved);
+  if (roomLed) {
+    roomLed.classList.toggle('green', state.keypadSolved);
+    roomLed.classList.toggle('amber', state.keypadEntry.length === 4 && !state.keypadSolved);
+  }
   const obscuraLed = room.querySelector('#obscura-led');
   if (obscuraLed) obscuraLed.classList.toggle('green', state.projectionInverted);
 }
@@ -92,8 +98,14 @@ function handleHot(id) {
       say(SAY.clock);
       break;
     case 'apron':
-      audio.click();
-      say(SAY.apron);
+      if (!state.pencilTaken && S.takePencil()) {
+        audio.pickup();
+        say(SAY.pencilTaken);
+        flyPickup('Red wax pencil', 1226, 425);
+      } else {
+        audio.click();
+        say(SAY.apronEmpty);
+      }
       break;
     case 'prints':
       audio.click();
@@ -128,6 +140,7 @@ function handleHot(id) {
       if (state.cabinetUnlocked && !state.plateTaken && S.takePlate()) {
         audio.pickup();
         say(SAY.plateTaken);
+        flyPickup('Plate IV', 1043, 334);
       }
       break;
     case 'tray':
@@ -207,7 +220,7 @@ function fit() {
   const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
   document.documentElement.style.setProperty('--scale', String(Math.max(0.3, scale)));
 }
-await loadPlateArt();
+await loadAssets();
 buildRoom($('room'));
 seedDust($('room'));
 openOverlayCtrl = mountOverlays($('overlay'));
@@ -218,6 +231,7 @@ registerOverlay('timer', timerLockView);
 registerOverlay('keypad', keypadLockView);
 registerOverlay('plate-exposed', plateExposedView);
 registerOverlay('developed', developedView);
+registerOverlay('pencil', pencilView);
 registerOverlay('help', () => ({
   title: 'How to Play',
   sub: 'One room. Three locks. One plate that remembers what the red lamp hides.',

@@ -29,3 +29,25 @@ export function seedDust(svg) {
   }
   dust.innerHTML = out;
 }
+/** A small paper token that flies from a pickup spot into its pocket slot. */
+export function flyPickup(text, fromX, fromY) {
+  const stage = document.getElementById('stage');
+  const slots = [...document.querySelectorAll('.slot-item')];
+  const target = slots[slots.length - 1];
+  if (!stage || !target) return;
+  const sr = stage.getBoundingClientRect();
+  const tr = target.getBoundingClientRect();
+  const scale = sr.width / 1280 || 1;
+  const tx = (tr.left - sr.left) / scale + tr.width / scale / 2;
+  const ty = (tr.top - sr.top) / scale + tr.height / scale / 2;
+  const el = document.createElement('div');
+  el.className = 'fly-item';
+  el.textContent = text;
+  el.style.left = (fromX - 50) + 'px';
+  el.style.top = (fromY - 14) + 'px';
+  stage.appendChild(el);
+  void el.offsetWidth;
+  el.style.transform = 'translate(' + Math.round(tx - fromX) + 'px,' + Math.round(ty - fromY) + 'px) scale(.6)';
+  el.style.opacity = '0';
+  setTimeout(() => el.remove(), 700);
+}

@@ -1,0 +1,22 @@
+<svg class="timer-svg" id="timer-svg" viewBox="0 0 420 420" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-label="Exposure timer dial in seconds">
+<defs>
+<radialGradient id="tl-brass" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffeab8"/><stop offset=".45" stop-color="#d8a551"/><stop offset=".8" stop-color="#8a6028"/><stop offset="1" stop-color="#6b4a1e"/></radialGradient>
+<radialGradient id="tl-face" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#f8eed6"/><stop offset=".8" stop-color="#e6d2a8"/><stop offset="1" stop-color="#c4ab7c"/></radialGradient>
+<radialGradient id="tl-knob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3d0"/><stop offset=".5" stop-color="#d9a650"/><stop offset="1" stop-color="#7c5423"/></radialGradient>
+</defs>
+<circle cx="210" cy="210" r="198" fill="#120909" opacity=".55"/>
+<circle cx="210" cy="210" r="186" fill="url(#tl-brass)" stroke="#4a2e0e" stroke-width="3"/>
+<circle cx="210" cy="210" r="166" fill="url(#tl-face)" stroke="#7a5a2a" stroke-width="2.5"/>
+<path d="M 74 118 A 160 160 0 0 1 176 52" stroke="#fff" stroke-opacity=".3" stroke-width="7" fill="none" stroke-linecap="round"/>
+<line x1="118.1" y1="301.9" x2="99.7" y2="320.3" stroke="#3a2412" stroke-width="3"/><text x="132.2" y="296.3" font-family="'Special Elite', monospace" font-size="25" fill="#3a2412" text-anchor="middle">0</text><line x1="89.8" y1="283.7" x2="77.0" y2="291.5" stroke="#3a2412" stroke-width="1.4"/><line x1="75.9" y1="253.6" x2="61.6" y2="258.2" stroke="#3a2412" stroke-width="1.4"/><line x1="69.4" y1="221.1" x2="54.5" y2="222.2" stroke="#3a2412" stroke-width="1.4"/><line x1="70.7" y1="187.9" x2="55.9" y2="185.6" stroke="#3a2412" stroke-width="1.4"/><line x1="89.9" y1="160.3" x2="65.9" y2="150.3" stroke="#3a2412" stroke-width="3"/><text x="108.4" y="176.4" font-family="'Special Elite', monospace" font-size="25" fill="#3a2412" text-anchor="middle">5</text><line x1="95.9" y1="127.1" x2="83.8" y2="118.3" stroke="#3a2412" stroke-width="1.4"/><line x1="118.4" y1="102.8" x2="108.7" y2="91.4" stroke="#3a2412" stroke-width="1.4"/><line x1="146.0" y1="84.4" x2="139.2" y2="71.0" stroke="#3a2412" stroke-width="1.4"/><line x1="177.1" y1="72.9" x2="173.6" y2="58.3" stroke="#3a2412" stroke-width="1.4"/><line x1="210.0" y1="80.0" x2="210.0" y2="54.0" stroke="#3a2412" stroke-width="3"/><text x="210.0" y="108.5" font-family="'Special Elite', monospace" font-size="25" fill="#3a2412" text-anchor="middle">10</text><line x1="242.9" y1="72.9" x2="246.4" y2="58.3" stroke="#3a2412" stroke-width="1.4"/><line x1="274.0" y1="84.4" x2="280.8" y2="71.0" stroke="#3a2412" stroke-width="1.4"/><line x1="301.6" y1="102.8" x2="311.3" y2="91.4" stroke="#3a2412" stroke-width="1.4"/><line x1="324.1" y1="127.1" x2="336.2" y2="118.3" stroke="#3a2412" stroke-width="1.4"/><line x1="330.1" y1="160.3" x2="354.1" y2="150.3" stroke="#3a2412" stroke-width="3"/><text x="311.6" y="176.4" font-family="'Special Elite', monospace" font-size="25" fill="#3a2412" text-anchor="middle">15</text><line x1="349.3" y1="187.9" x2="364.1" y2="185.6" stroke="#3a2412" stroke-width="1.4"/><line x1="350.6" y1="221.1" x2="365.5" y2="222.2" stroke="#3a2412" stroke-width="1.4"/><line x1="344.1" y1="253.6" x2="358.4" y2="258.2" stroke="#3a2412" stroke-width="1.4"/><line x1="330.2" y1="283.7" x2="343.0" y2="291.5" stroke="#3a2412" stroke-width="1.4"/><line x1="301.9" y1="301.9" x2="320.3" y2="320.3" stroke="#3a2412" stroke-width="3"/><text x="287.8" y="296.3" font-family="'Special Elite', monospace" font-size="25" fill="#3a2412" text-anchor="middle">20</text>
+<circle cx="210" cy="210" r="70" fill="#efe0c0" stroke="#7a5a2a" stroke-width="2.5"/>
+<text id="tl-num" x="210" y="216" font-family="'Special Elite', monospace" font-size="58" fill="#2a170c" text-anchor="middle">0</text>
+<text x="210" y="244" font-family="'Special Elite', monospace" font-size="12.5" fill="#6b4a26" text-anchor="middle" letter-spacing="2.5">SECONDS</text>
+<g id="tl-pointer" transform="rotate(-135 210 210)">
+<line x1="210" y1="64" x2="210" y2="136" stroke="#c22a1f" stroke-width="7" stroke-linecap="round"/>
+<polygon points="210,153 200.5,136 219.5,136" fill="#c22a1f"/>
+<circle cx="210" cy="66" r="19" fill="url(#tl-knob)" stroke="#5c3d15" stroke-width="2.5"/>
+<circle cx="204" cy="60" r="5" fill="#fff0c8" opacity=".55"/>
+</g>
+<circle cx="210" cy="210" r="10" fill="url(#tl-knob)" stroke="#5c3d15" stroke-width="1.6"/>
+</svg>

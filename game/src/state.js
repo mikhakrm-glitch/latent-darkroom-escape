@@ -22,6 +22,7 @@ export const state = {
   plateTaken: false,
   plateInTray: false,
   plateDeveloped: false,
+  pencilTaken: false,
   timerSeconds: 0,
   keypadEntry: '',
   keypadSolved: false,
@@ -87,6 +88,15 @@ export function takePlate() {
   state.inventory.push('plate-exposed');
   markProgress();
   emit('inventory', { added: 'plate-exposed' });
+  return true;
+}
+
+export function takePencil() {
+  if (state.pencilTaken) return false;
+  state.pencilTaken = true;
+  state.inventory.push('wax-pencil');
+  markProgress();
+  emit('inventory', { added: 'wax-pencil' });
   return true;
 }
 

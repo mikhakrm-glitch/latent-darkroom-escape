@@ -150,8 +150,7 @@ function apronOnHook() {
 <path d="M1252 338 C 1256 380 1258 430 1256 476" stroke="#ff9d7c" stroke-width="1" fill="none" opacity=".3"/>
 <rect x="1216" y="430" width="34" height="42" rx="3" fill="#241618" stroke="#4a3032" stroke-width="1.2"/>
 <path d="M1220 432 h26" stroke="#5e4042" stroke-width="1" opacity=".6"/>
-<line x1="1227" y1="434" x2="1231" y2="417" stroke="#e03a2c" stroke-width="4.2" stroke-linecap="round"/>
-<line x1="1228" y1="431" x2="1231" y2="419" stroke="#ff7a66" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+<g id="apron-pencil"><line x1="1227" y1="434" x2="1231" y2="417" stroke="#e03a2c" stroke-width="4.2" stroke-linecap="round"/><line x1="1228" y1="431" x2="1231" y2="419" stroke="#ff7a66" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></g>
 ${glintFrame(1190, 304, 82, 238, 16)}
 ${glintDot(1200, 314)}
 </g>`;
