@@ -1,6 +1,5 @@
-// The camera obscura: the projection sheet on the wall (a whole street, upside down) and the brass-lensed box on its tripod. streetScene() is reused by the close-up overlay.
-import { C, label, glintFrame, glintDot } from './palette.js';
-/** The street outside as the lens sees it, drawn upright in a 300x256 frame. */
+// The camera obscura: projection sheet (streetScene, reused by the close-up) and the brass-lensed box.
+import { label, glintFrame, glintDot } from './palette.js';
 export function streetScene(uid) {
   const sw = 33.67;
   const bw = 38.33;
@@ -109,7 +108,6 @@ ${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<circle cx="${50 + i * 29.5}" cy="153" r=
   <!-- projection vignette -->
   <rect x="0" y="0" width="300" height="256" fill="url(#${uid}vig)"/>`;
 }
-/** streetScene wrapped as one rotatable group (the room sheet and the close-up both turn this). */
 export function streetSceneGroup(uid, upsideDown = false) {
 return `<g class="proj-scene${upsideDown ? ' upside-down' : ''}">${streetScene(uid)}</g>`;
 }
@@ -124,10 +122,14 @@ return `
     </radialGradient>
   </defs>
   <g class="hot" data-hot="obscura" tabindex="0" role="button" aria-label="The projection sheet on the wall">
-    <rect x="440" y="52" width="362" height="304" rx="6" fill="#a9c2ff" opacity=".05" filter="url(#fBlurBig)"/>
+    <!-- cold light spilling off the canvas onto the wall, and its shadow -->
+    <ellipse cx="620" cy="206" rx="300" ry="250" fill="url(#gColdSpill)"/>
+    <ellipse cx="620" cy="354" rx="180" ry="11" fill="#040203" opacity=".6" filter="url(#fSoft2)"/>
+    <rect x="440" y="52" width="362" height="304" rx="6" fill="#a9c2ff" opacity=".06" filter="url(#fBlurBig)"/>
     <!-- heavy canvas sheet -->
     <path d="M 446 56 L 794 56 L 790 338 Q 620 352 450 338 Z" fill="url(#gCanvas)" stroke="#7a5c3a" stroke-width="1.8"/>
     <path d="M 446 56 L 794 56 L 790 338 Q 620 352 450 338 Z" fill="url(#pHatchLight)" opacity=".7"/>
+    <path d="M 447 57 L 793 57" stroke="#ffe9c4" stroke-width="1.6" opacity=".55"/>
     <path d="M 470 62 C 474 160 470 250 474 344 M 766 60 C 762 160 766 250 762 342" stroke="#8a6a44" stroke-width="1.1" opacity=".35" fill="none"/>
     <path d="M 452 326 Q 620 340 788 326" stroke="#8a6a44" stroke-width="1" opacity=".3" fill="none"/>
     <!-- tacks -->
@@ -156,11 +158,15 @@ return `
     <circle cx="470" cy="672" r="5.2" fill="url(#gBrassRound)"/>
     <circle cx="398" cy="648" r="4.4" fill="url(#gBrassRound)"/>
     <rect x="374" y="344" width="36" height="14" rx="3" fill="url(#gBrass)" stroke="#5c3d15" stroke-width="1.4"/>
+    <circle cx="392" cy="364" r="4.6" fill="url(#gBrassRound)" stroke="#5c3d15" stroke-width="1"/>
+    <rect x="377" y="361" width="30" height="5.6" rx="2.8" fill="url(#gBrass)" stroke="#5c3d15" stroke-width="1" transform="rotate(-16 392 364)"/>
     <g class="hot" data-hot="obscura" tabindex="0" role="button" aria-label="The camera obscura box">
       <!-- faint light cone from lens to sheet -->
       <polygon points="486,310 472,86 472,332" fill="#b9d0ff" opacity=".035"/>
       <!-- wooden box -->
       <rect x="334" y="276" width="104" height="74" rx="6" fill="url(#gDoorWood)" stroke="#120a08" stroke-width="2.2"/>
+      <rect x="334" y="276" width="104" height="74" rx="6" fill="url(#gBlotchDark)" opacity=".5"/>
+      <path d="M340 277.5 h92" stroke="#ffb98f" stroke-width="1.3" opacity=".4"/>
       <rect x="343" y="285" width="86" height="56" rx="3" fill="#2a1512" stroke="#5a3320" stroke-width="1.2"/>
       <rect x="343" y="285" width="86" height="56" fill="url(#pHatchFine)" opacity=".4"/>
       <!-- brass corner brackets -->
@@ -170,6 +176,10 @@ return `
 ${label(373, 324.5, 'No. 6', { size: 5.4, fill: '#5a3c20' })}
 <circle id="obscura-led" cx="422" cy="293" r="2.8" fill="#ff5a45"/>
 <path d="M 364 276 Q 388 263 412 276" stroke="#1c1819" stroke-width="5" fill="none" stroke-linecap="round"/>
+<!-- black focusing cloth tucked over the corner, behind the lever -->
+<path d="M 338 272 C 346 264 358 264 364 270 C 358 292 350 314 346 336 C 342 354 338 368 334 384 C 326 376 322 358 324 340 C 320 318 320 294 326 280 C 330 274 334 272 338 272 Z" fill="url(#gCloth)" stroke="#0a060a" stroke-width="1.3"/>
+<path d="M 350 272 C 344 298 336 330 332 366" stroke="#6a4a5c" stroke-width="1.1" fill="none" opacity=".4"/>
+<path d="M 327 292 C 324 314 326 338 330 352" stroke="#ff9d7c" stroke-width="1" fill="none" opacity=".3"/>
 <!-- brass lever -->
 <g id="obscura-lever">
 <circle cx="345" cy="322" r="5.5" fill="#2a1c12" stroke="#5c3d15" stroke-width="1"/>
@@ -179,12 +189,16 @@ ${label(373, 324.5, 'No. 6', { size: 5.4, fill: '#5a3c20' })}
 </g>
 <!-- lens barrel -->
 <rect x="438" y="301" width="40" height="33" rx="2" fill="url(#gBrass)" stroke="#5c3d15" stroke-width="1.6"/>
+<path d="M440 302.5 h35" stroke="#fff3d0" stroke-width="1.5" opacity=".7"/>
 <line x1="446" y1="301" x2="446" y2="334" stroke="#6b4a1e" stroke-width="1.4" opacity=".7"/>
 <line x1="453" y1="301" x2="453" y2="334" stroke="#fff0c8" stroke-width="1.2" opacity=".4"/>
 <line x1="463" y1="301" x2="463" y2="334" stroke="#6b4a1e" stroke-width="1.4" opacity=".7"/>
-<ellipse cx="478" cy="317.5" rx="5.5" ry="16.5" fill="#191315" stroke="#ffe1a3" stroke-width=".9"/>
-<ellipse cx="478" cy="317.5" rx="3.2" ry="10.5" fill="url(#gGlassDark)"/>
-<circle cx="477" cy="312" r="1.4" fill="#cfe6ff" opacity=".8"/>
+<ellipse cx="478" cy="317.5" rx="9" ry="22" fill="#a9c2ff" opacity=".12"/>
+<ellipse cx="478" cy="317.5" rx="6.2" ry="17.6" fill="#3a2a16" stroke="#ffe1a3" stroke-width="1.2"/>
+<ellipse cx="478" cy="317.5" rx="4.8" ry="14" fill="#120c0e" stroke="#b98d45" stroke-width=".8"/>
+<ellipse class="lens-glass" cx="478" cy="317.5" rx="3.4" ry="10.2" fill="url(#gLensGlass)"/>
+<circle cx="476.6" cy="311.5" r="1.7" fill="#fff" opacity=".85"/>
+<circle cx="479.4" cy="324.5" r="1" fill="#cfe6ff" opacity=".6"/>
 ${glintFrame(326, 258, 164, 102, 12)}
 ${glintDot(320, 294)}
 </g>

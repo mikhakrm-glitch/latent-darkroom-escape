@@ -1,5 +1,4 @@
-// Lock 3 — the brass keypad on the iron door. Four digits: the number the developed
-// plate remembered from the wall, 7-4-1-9. A wrong entry wipes the display.
+// Lock 3 — the brass door keypad (7419, the number only the developed plate remembers).
 import { SAY } from '../story.js';
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'OK'];
 export function keypadLockView(game) {

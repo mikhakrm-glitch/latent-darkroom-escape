@@ -1,4 +1,4 @@
-// LATENT — a darkroom escape: one red-lit room, three locks, a clue hidden in plain sight, and a door that only opens for whoever understands what the plate remembers. Boots the room, keeps the DOM in step with the state, runs the title, hotspots and ending.
+// LATENT — a darkroom escape. Boots the room, mirrors state into the DOM, routes hotspots, runs title and ending.
 import { buildRoom } from './room/build-room.js';
 import { seedDust } from './effects.js';
 import { createAudio } from './audio.js';
@@ -13,7 +13,7 @@ import { testStripView } from './locks/teststrip-view.js';
 import { dialLockView } from './locks/dial-lock.js';
 import { timerLockView } from './locks/timer-lock.js';
 import { keypadLockView } from './locks/keypad-lock.js';
-import { plateExposedView, developedView } from './locks/plate-view.js';
+import { plateExposedView, developedView, loadPlateArt } from './locks/plate-view.js';
 import { takeShot } from './shots.js';
 const $ = (id) => document.getElementById(id);
 const audio = createAudio();
@@ -21,7 +21,6 @@ const state = S.state;
 let sayTimer = null;
 let openOverlayCtrl = null;
 let hints = null;
-/** Show a line of narration above the pockets. */
 function say(text, { hold = 5600 } = {}) {
   const el = $('caption');
   el.textContent = text;
@@ -32,7 +31,6 @@ function say(text, { hold = 5600 } = {}) {
     sayTimer = setTimeout(() => el.classList.remove('show'), ms);
   }
 }
-/** Mirror the state into the room SVG (locks, plates, pointers, LEDs). */
 function refresh() {
   const room = $('room');
   room.classList.toggle('inverted', state.projectionInverted);
@@ -62,7 +60,6 @@ function refresh() {
   const obscuraLed = room.querySelector('#obscura-led');
   if (obscuraLed) obscuraLed.classList.toggle('green', state.projectionInverted);
 }
-/** The ending: the bolt, the door, the white light, the card. */
 function doorOpens() {
   if (document.body.classList.contains('door-open')) return;
   document.body.classList.add('door-open');
@@ -79,7 +76,6 @@ function showEnding() {
   audio.stopTheme();
   audio.playTheme('ending');
 }
-/** What every hotspot in the room does when clicked. */
 function handleHot(id) {
   switch (id) {
     case 'obscura':
@@ -207,7 +203,7 @@ function fit() {
   const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
   document.documentElement.style.setProperty('--scale', String(Math.max(0.3, scale)));
 }
-// ---------- boot ----------
+await loadPlateArt();
 buildRoom($('room'));
 seedDust($('room'));
 openOverlayCtrl = mountOverlays($('overlay'));
@@ -237,7 +233,6 @@ S.onChange((type) => {
   refresh();
   if (type === 'projection') say(SAY.obscuraUp);
 });
-// room hotspots
 const roomEl = $('room');
 roomEl.addEventListener('click', (event) => {
   if (!state.started || state.ended || isOverlayOpen()) return;
@@ -262,7 +257,6 @@ roomEl.addEventListener('pointerover', (event) => {
     audio.hover();
   }
 });
-// title, hud, ending
 $('btnBegin').addEventListener('click', begin);
 $('btnSound').addEventListener('click', () => {
   audio.unlock();
@@ -284,7 +278,6 @@ $('btnAgain').addEventListener('click', () => location.reload());
 window.addEventListener('resize', fit);
 fit();
 refresh();
-// deterministic screenshot poses: ?shot=cover|projection|dial|timer|developed|keypad|open
 const shot = new URLSearchParams(location.search).get('shot');
 if (shot) {
   document.body.classList.add('shot', 'playing');

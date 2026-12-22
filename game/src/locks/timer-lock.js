@@ -1,5 +1,4 @@
-// Lock 2 — the enlarger's EXPOSE timer dial. Thirteen seconds, as the circled test strip
-// says; any other exposure gives a grey nothing or a drowned black, and the plate stays put.
+// Lock 2 — the enlarger's EXPOSE timer dial (13 seconds, then the plate surfaces).
 import { TIMER_MAX, timerAngle } from '../puzzles.js';
 import { SAY } from '../story.js';
 import { developedStageHTML, wireDevelopStage } from './plate-view.js';

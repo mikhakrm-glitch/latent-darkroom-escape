@@ -1,5 +1,4 @@
-// Close-up of the test strip pinned above the trays: four trial exposures, three of
-// them grey or drowned, and one ringed in red wax pencil.
+// Close-up of the test strip: four exposures, one ringed in red wax pencil (13 sec).
 const CARDS = [
   { label: '9 sec', ghost: 0.22, shape: 0.14, tilt: -1.6 },
   { label: '11 sec', ghost: 0.4, shape: 0.28, tilt: 1.2 },

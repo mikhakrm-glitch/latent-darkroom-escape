@@ -1,6 +1,5 @@
-// The workbench against the back wall: three developing trays, the pinned test strip,
-// the enlarger with its swinging red filter, and the EXPOSE timer dial on the column.
-import { C, label, glintFrame, glintDot } from './palette.js';
+// The workbench: three trays, the pinned test strip, the enlarger and its EXPOSE timer dial.
+import { label, glintFrame, glintDot } from './palette.js';
 function timerTicks(cx, cy) {
   let out = '';
   for (let v = 0; v <= 20; v += 1) {
@@ -43,6 +42,7 @@ function tray(x, liquid, name, extra = '') {
 <g>
 <rect x="${x - 45}" y="440" width="90" height="34" rx="6" fill="#120a08" opacity=".55"/>
 <rect x="${x - 43}" y="442" width="86" height="28" rx="5" fill="url(#gTrayRim)" stroke="#232529" stroke-width="1.4"/>
+<path d="M${x - 39} 443.5 h78" stroke="#efe9dd" stroke-width="1" opacity=".45"/>
 <rect x="${x - 38}" y="446.5" width="76" height="19.5" rx="3" fill="url(#${liquid})"/>
 <rect x="${x - 34}" y="448.5" width="30" height="3.6" rx="1.8" fill="#fff" opacity=".28"/>
 <circle cx="${x + 27}" cy="456" r="3" fill="#fff" opacity=".14"/>
@@ -64,7 +64,11 @@ ${tray(533, 'gLiquidDev', 'DEVELOP', `
 <line x1="520" y1="453.5" x2="545" y2="452.5" stroke="#c9231f" stroke-width="1.6" opacity=".85"/>
 <line x1="520" y1="457.5" x2="540" y2="457" stroke="#c9231f" stroke-width="1.2" opacity=".7"/>
 </g>`)}
-${tray(623, 'gLiquidStop', 'STOP')}
+${tray(623, 'gLiquidStop', 'STOP', `
+<g transform="rotate(22 650 452)">
+<rect x="647" y="440" width="5" height="26" rx="2.5" fill="#cfe6df" opacity=".55" stroke="#7fa69a" stroke-width=".6"/>
+<circle cx="649.5" cy="464" r="2.6" fill="#d93a2c"/>
+</g>`)}
 ${tray(713, 'gLiquidFix', 'FIX')}
 <!-- tongs resting across the stop bath -->
 <line x1="600" y1="437" x2="650" y2="432" stroke="#b9bfc6" stroke-width="2.6" stroke-linecap="round"/>
@@ -91,7 +95,13 @@ function benchBody() {
 <polygon points="486,446 892,446 916,476 462,476" fill="url(#pHatchLight)" opacity=".5"/>
 <path d="M 492 450 L 888 450 M 478 462 L 900 462" stroke="#6b3c27" stroke-width="1" opacity=".4"/>
 <rect x="462" y="476" width="454" height="13" rx="2" fill="#24110e" stroke="#0f0706" stroke-width="1.2"/>
-<line x1="466" y1="478.5" x2="912" y2="478.5" stroke="#6b3c27" stroke-width="1" opacity=".45"/>`;
+<line x1="466" y1="478.5" x2="912" y2="478.5" stroke="#6b3c27" stroke-width="1" opacity=".45"/>
+<path d="M520 456 q 80 -6 160 0 M610 466 q 90 -5 180 0 M498 470 q 60 -4 120 0 M700 452 q 70 -5 150 0" stroke="#24110c" stroke-width="1.3" fill="none" opacity=".55"/>
+<path d="M466 477 h446" stroke="#ffb98f" stroke-width="1" opacity=".28"/>
+<ellipse cx="533" cy="473" rx="50" ry="6" fill="#0a0504" opacity=".45"/>
+<ellipse cx="623" cy="473" rx="50" ry="6" fill="#0a0504" opacity=".45"/>
+<ellipse cx="713" cy="473" rx="50" ry="6" fill="#0a0504" opacity=".45"/>
+<ellipse cx="852" cy="460" rx="50" ry="7" fill="#0a0504" opacity=".45"/>`;
 }
 function enlarger() {
   const cx = 851;
@@ -100,6 +110,8 @@ function enlarger() {
 <!-- base -->
 <rect x="812" y="440" width="80" height="18" rx="3" fill="url(#gIron)" stroke="#0c0a0b" stroke-width="1.4"/>
 <rect x="812" y="440" width="80" height="18" rx="3" fill="url(#pHatchFine)" opacity=".4"/>
+<circle cx="826" cy="449" r="4.2" fill="url(#gBrassRound)" stroke="#5c3d15" stroke-width="1"/>
+<circle cx="878" cy="449" r="4.2" fill="url(#gBrassRound)" stroke="#5c3d15" stroke-width="1"/>
 <!-- column -->
 <rect x="845" y="286" width="16" height="160" fill="url(#gIron)" stroke="#0c0a0b" stroke-width="1.4"/>
 <line x1="849" y1="290" x2="849" y2="444" stroke="#6a5f63" stroke-width="1" opacity=".55"/>
@@ -110,6 +122,7 @@ function enlarger() {
 <!-- head housing -->
 <rect x="788" y="290" width="86" height="36" rx="4" fill="#3f1c19" stroke="#120808" stroke-width="1.8"/>
 <rect x="788" y="290" width="86" height="36" rx="4" fill="url(#pHatchFine)" opacity=".4"/>
+<path d="M791 291.6 h80" stroke="#ffb98f" stroke-width="1.4" opacity=".5"/>
 <rect x="788" y="311" width="86" height="6" fill="url(#gBrass)" opacity=".9"/>
 <line x1="796" y1="298" x2="822" y2="298" stroke="#1c0c0a" stroke-width="1.6"/><line x1="796" y1="302" x2="818" y2="302" stroke="#1c0c0a" stroke-width="1.6"/><line x1="796" y1="306" x2="822" y2="306" stroke="#1c0c0a" stroke-width="1.6"/>
 <!-- bellows -->
@@ -118,6 +131,8 @@ function enlarger() {
 <!-- lens -->
 <rect x="806" y="352" width="24" height="17" rx="2" fill="url(#gBrass)" stroke="#5c3d15" stroke-width="1.3"/>
 <line x1="812" y1="352" x2="812" y2="369" stroke="#6b4a1e" stroke-width="1" opacity=".6"/>
+<polygon points="806,371 830,371 862,446 778,446" fill="#ffb27a" opacity=".08"/>
+<ellipse cx="818" cy="370.5" rx="12" ry="4" fill="#ffd9a8" opacity=".55"/>
 <ellipse cx="818" cy="370.5" rx="12" ry="4" fill="url(#gGlassDark)" stroke="#ffe1a3" stroke-width=".8"/>
 <circle cx="814" cy="369.5" r="1.6" fill="#cfe6ff" opacity=".7"/>
 <!-- swinging red filter -->

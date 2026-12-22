@@ -1,6 +1,5 @@
-// The plate cabinet on the right: glass upper door, the three-window brass dial lock,
-// Plate IV waiting on the middle shelf, and the chemist's bottles on its top.
-import { C, label, glintFrame, glintDot } from './palette.js';
+// The plate cabinet: glass upper door, three-window dial lock, Plate IV, and bottles on top.
+import { label, glintFrame, glintDot } from './palette.js';
 function bottle(x, h, w, glassFill, capColor, tag) {
   const base = 216;
   const top = base - h;
@@ -31,7 +30,14 @@ ${glintDot(1150, 178)}
 function upperInterior() {
   return `
 <rect x="967" y="246" width="171" height="156" fill="#120b0c"/>
+<rect x="967" y="246" width="171" height="156" fill="url(#gShelfShade)" opacity=".45"/>
 <rect x="967" y="246" width="171" height="30" fill="#070304" opacity=".5"/>
+<!-- a film strip dangling from the top shelf -->
+<g transform="rotate(2.5 1128 250)">
+<rect x="1124" y="248" width="9" height="52" rx="1.5" fill="#17110f" stroke="#0a0708" stroke-width=".8"/>
+<g fill="#d9c39b" opacity=".7"><rect x="1125" y="254" width="1.6" height="3"/><rect x="1130.2" y="254" width="1.6" height="3"/><rect x="1125" y="264" width="1.6" height="3"/><rect x="1130.2" y="264" width="1.6" height="3"/><rect x="1125" y="274" width="1.6" height="3"/><rect x="1130.2" y="274" width="1.6" height="3"/><rect x="1125" y="284" width="1.6" height="3"/><rect x="1130.2" y="284" width="1.6" height="3"/><rect x="1125" y="293" width="1.6" height="3"/><rect x="1130.2" y="293" width="1.6" height="3"/></g>
+<rect x="1126" y="258" width="5" height="8" fill="#2a1c1c"/><rect x="1126" y="278" width="5" height="8" fill="#241a1c"/>
+</g>
 <!-- shelves -->
 <rect x="967" y="300" width="171" height="5" fill="#4a2a1c"/>
 <rect x="967" y="352" width="171" height="5" fill="#4a2a1c"/>
@@ -118,16 +124,24 @@ return `
     <rect x="955" y="228" width="195" height="364" fill="url(#pHatchFine)" opacity=".35"/>
     <rect x="946" y="216" width="213" height="16" rx="2" fill="#3a2019" stroke="#0d0606" stroke-width="1.8"/>
     <line x1="950" y1="219.5" x2="1155" y2="219.5" stroke="#7a4a30" stroke-width="1.2" opacity=".55"/>
+    <path d="M949 217.4 h207" stroke="#ffb98f" stroke-width="1.3" opacity=".42"/>
     <!-- upper interior, then open/closed overlays -->
     <g clip-path="url(#clipCabUpper)">${upperInterior()}</g>
     ${cabinetOpenBits()}
     ${cabinetClosedBits()}
+    <!-- film strip curling over the top frame -->
+    <g transform="rotate(4 1062 234)">
+      <rect x="1057" y="232" width="9" height="40" rx="1.5" fill="#17110f" stroke="#0a0708" stroke-width=".9"/>
+      <g fill="#d9c39b" opacity=".7"><rect x="1058" y="240" width="1.6" height="3"/><rect x="1063.2" y="240" width="1.6" height="3"/><rect x="1058" y="250" width="1.6" height="3"/><rect x="1063.2" y="250" width="1.6" height="3"/><rect x="1058" y="260" width="1.6" height="3"/><rect x="1063.2" y="260" width="1.6" height="3"/></g>
+      <rect x="1059" y="245" width="5" height="7" fill="#2a1c1c"/>
+    </g>
     <!-- framing around upper glass -->
     <rect x="961" y="240" width="183" height="168" fill="none" stroke="#2a1511" stroke-width="3"/>
     ${dialLock()}
     <!-- lower doors -->
     <rect x="967" y="470" width="81" height="110" rx="2" fill="#2c1512" stroke="#120807" stroke-width="1.6"/>
     <rect x="1054" y="470" width="84" height="110" rx="2" fill="#2c1512" stroke="#120807" stroke-width="1.6"/>
+    <path d="M970 471.5 h74 M1057 471.5 h78" stroke="#ffb98f" stroke-width="1" opacity=".28"/>
     <rect x="974" y="477" width="67" height="96" rx="1.5" fill="none" stroke="#4a271d" stroke-width="1.2" opacity=".75"/>
     <rect x="1061" y="477" width="70" height="96" rx="1.5" fill="none" stroke="#4a271d" stroke-width="1.2" opacity=".75"/>
     <circle cx="1040" cy="524" r="4.4" fill="url(#gBrassRound)" stroke="#3a2410" stroke-width="1"/>

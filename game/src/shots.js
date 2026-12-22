@@ -1,6 +1,4 @@
-// Deterministic poses for the four submission screenshots (?shot=cover|projection|dial|
-// timer|developed|keypad|open). Each one puts the real state, room and overlays into the
-// exact frame the camera wants — nothing is drawn or edited afterwards.
+// Deterministic poses for the screenshots (?shot=cover|projection|dial|timer|developed|keypad|open).
 import { pose } from './state.js';
 import { EXPOSURE_SECONDS } from './puzzles.js';
 const BASE = () => ({

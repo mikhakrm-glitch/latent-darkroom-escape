@@ -1,8 +1,6 @@
-// The single source of truth for the room: what has been found, what is open, what is still dark.
-// Every action here validates against puzzles.js and announces itself through onChange listeners.
+// The single source of truth for the room; every action validates via puzzles.js and emits changes.
 import { checkCabinet, judgeExposure, checkDoor, DIAL_WHEELS, TIMER_MAX } from './puzzles.js';
 const listeners = new Set();
-/** Subscribe to state changes. Returns an unsubscribe function. */
 export function onChange(fn) {
   listeners.add(fn);
   return () => listeners.delete(fn);
@@ -27,7 +25,6 @@ export const state = {
   hintsUsed: 0,
   lastProgressAt: 0,
 };
-/** The chapter of the puzzle the player is standing in, used for hints. */
 export function phase() {
   if (state.ended) return 'ended';
   if (state.plateDeveloped) return 'door';
@@ -46,7 +43,6 @@ export function begin() {
   state.lastProgressAt = performance.now();
   emit('begin');
 }
-/** Turn the obscura's lens; the street flips right-side up. */
 export function flipProjection() {
   if (state.projectionInverted) return false;
   state.projectionInverted = true;
@@ -62,7 +58,6 @@ export function setWheel(index, value) {
   state.dialDigits[index] = ((value % 10) + 10) % 10;
   emit('dial');
 }
-/** Try the plate cabinet's three-window dial. */
 export function tryCabinet() {
   if (state.cabinetUnlocked) return true;
   if (!checkCabinet(state.dialDigits)) {
@@ -74,7 +69,6 @@ export function tryCabinet() {
   emit('cabinet');
   return true;
 }
-/** Pocket Plate IV from the open cabinet. */
 export function takePlate() {
   if (!state.cabinetUnlocked || state.plateTaken) return false;
   state.plateTaken = true;
@@ -86,7 +80,6 @@ export function takePlate() {
 export function hasItem(id) {
   return state.inventory.includes(id);
 }
-/** Slide the plate into the developer. */
 export function putPlateInTray() {
   if (!state.plateTaken || state.plateInTray || state.plateDeveloped) return false;
   state.plateInTray = true;
@@ -98,7 +91,6 @@ export function setTimer(seconds) {
   state.timerSeconds = Math.max(0, Math.min(TIMER_MAX, Math.round(seconds)));
   emit('timer');
 }
-/** Fire the enlarger. Only the circled exposure develops the image. */
 export function expose() {
   if (state.plateDeveloped) return { ok: false, verdict: 'done' };
   if (!state.plateInTray) {
@@ -119,7 +111,6 @@ export function expose() {
   emit('developed');
   return result;
 }
-/** Append one digit to the door keypad. Returns 'full' once four digits stand entered. */
 export function pressKeypad(digit) {
   if (state.keypadSolved || state.keypadEntry.length >= 4) return state.keypadEntry.length;
   state.keypadEntry += digit;
@@ -136,7 +127,6 @@ export function clearKeypad() {
   state.keypadEntry = '';
   emit('keypad');
 }
-/** Test the four digits against the door. A wrong answer wipes the display. */
 export function tryDoor() {
   if (state.keypadSolved) return true;
   if (!checkDoor(state.keypadEntry)) {
@@ -150,7 +140,6 @@ export function tryDoor() {
   emit('door');
   return true;
 }
-/** Used by the deterministic screenshot scenes to pose the room without playing it. */
 export function pose(patch) {
   Object.assign(state, patch);
   if (patch.startedAt === undefined && state.started) state.startedAt = performance.now() - 7 * 60 * 1000;

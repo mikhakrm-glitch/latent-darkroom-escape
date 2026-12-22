@@ -1,5 +1,4 @@
-// Everything the game can say: captions, inspections and the slow ladder of hints.
-// Kept apart from the logic so the voice of the room stays in one place.
+// Captions, inspections, the ending and the hint ladder: the voice of the room.
 export const INTRO = [
   'The door clicks shut behind you. The red lamp is burning. On the wall, the street outside hangs upside down.',
   'You do not remember applying for this job.',

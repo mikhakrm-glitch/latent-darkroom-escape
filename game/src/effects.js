@@ -1,5 +1,4 @@
-// Small living details that keep the still frame breathing: dust motes drifting in the
-// lamp's cone. Deterministic (fixed seed) so screenshots and play look alike.
+// Dust motes drifting in the lamp's cone: deterministic seeded animation.
 function mulberry32(seed) {
   let a = seed >>> 0;
   return () => {
@@ -10,7 +9,6 @@ function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-/** Fill the room's #dust layer with slowly drifting warm specks. */
 export function seedDust(svg) {
   const dust = svg.querySelector('#dust');
   if (!dust) return;

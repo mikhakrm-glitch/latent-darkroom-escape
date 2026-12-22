@@ -1,5 +1,4 @@
-// Lock 1 — the plate cabinet's three-window brass dial. Six, one, two: the number above
-// the shop door across the street, once the obscura has turned the street right-side up.
+// Lock 1 — the plate cabinet's three-window brass dial (612, read off the street through the obscura).
 import { SAY } from '../story.js';
 export function dialLockView(game) {
   const { state } = game;

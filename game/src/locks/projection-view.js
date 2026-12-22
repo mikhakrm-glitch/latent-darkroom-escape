@@ -1,5 +1,4 @@
-// Close-up of the camera obscura: the same street scene the wall shows, large enough to
-// read — upside down, until the brass lever turns the lens.
+// Close-up of the camera obscura: the street scene, upside down until the brass lever turns the lens.
 import { streetSceneGroup } from '../room/part-obscura.js';
 const NOTE_DOWN = 'The lens keeps the street upside down — rooftops at the bottom, cobbles at the top, and the shop sign folded over itself.';
 const NOTE_UP = '<b>MERCER &amp; SON</b>, Photographic Chemists — and over the shop door, No. <b>612</b>.';

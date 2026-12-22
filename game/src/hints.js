@@ -1,5 +1,4 @@
-// The hint lamp: it only wakes once the room has stalled (no progress for 45 seconds),
-// then offers the current chapter's hints one nudge at a time.
+// The hint lamp: wakes only after 45 s without progress, then offers hints one nudge at a time.
 import { HINTS, SAY } from './story.js';
 const STALL_MS = 45000;
 export function createHints(game) {

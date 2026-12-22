@@ -1,7 +1,4 @@
-// One lock close-up at a time: a small modal system with a builder registry.
-// Builders live beside their lock under game/src/locks/ and are registered from main.js.
-// A builder is called as build(game, opts) and returns:
-//   { title, sub?, panelClass?, html, onMount?(body, api), onClose?(), keydown?(event, api), allowEscape?, lockBackdrop? }
+// One lock close-up at a time: a modal system with a builder registry.
 const builders = new Map();
 let active = null;
 let root = null;
@@ -11,7 +8,6 @@ export function registerOverlay(name, builder) {
 export function isOverlayOpen() {
   return active !== null;
 }
-/** Open (or rebuild) the named close-up. */
 export function openOverlay(name, game, opts = {}) {
   const builder = builders.get(name);
   if (!builder || !root) return;
@@ -77,7 +73,6 @@ if (active && active.spec.lockBackdrop !== true) closeOverlay();
 });
 root.querySelector('.overlay-close')?.addEventListener('click', () => closeOverlay());
 }
-/** Step back from the current close-up. */
 export function closeOverlay() {
 if (!active) return;
 const { spec, onKey } = active;
@@ -89,7 +84,6 @@ root.hidden = true;
 root.innerHTML = '';
 }
 }
-/** Attach the overlay root element and return the controller the game keeps. */
 export function mountOverlays(element) {
 root = element;
 return { open: (name, game, opts) => openOverlay(name, game, opts), close: closeOverlay, isOpen: isOverlayOpen };

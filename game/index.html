@@ -1,68 +1,61 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LATENT — a darkroom escape</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LATENT — a darkroom escape</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div id="viewport">
-    <div id="stage">
-      <svg id="room" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-label="A photographic darkroom lit by a red safelight"></svg>
-      <div id="tint" aria-hidden="true"></div>
-      <div id="grain" aria-hidden="true"></div>
-      <div id="bloom" aria-hidden="true"></div>
-
-      <header id="hud">
-        <div class="brand">
-          <span class="brand-title">Latent</span>
-          <span class="brand-sub">a darkroom escape</span>
-        </div>
-        <nav class="hud-buttons" aria-label="Game menu">
-          <button id="btnSound" class="hud-btn" type="button" title="Sound on / off" aria-label="Toggle sound">♪</button>
-          <button id="btnHelp" class="hud-btn" type="button" title="How to play" aria-label="How to play">?</button>
-          <button id="btnRestart" class="hud-btn" type="button" title="Start over" aria-label="Start over">↺</button>
-        </nav>
-      </header>
-
-      <p id="caption" role="status" aria-live="polite"></p>
-
-      <button id="hintBtn" type="button" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2h5c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3Zm-2.6 14h5.2m-4.6 2.4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <span class="hint-label">Hint</span>
-      </button>
-      <div id="hintToast" hidden role="status" aria-live="polite"></div>
-
-      <div id="pockets" aria-label="What you carry"></div>
-
-      <div id="overlay" hidden></div>
-
-      <section id="titlecard" aria-label="Title">
-        <div class="title-inner">
-          <p class="title-kicker">The Obscura Darkroom · Room VI</p>
-          <h1 class="title-main">Latent</h1>
-          <div class="title-rule" aria-hidden="true"></div>
-          <p class="title-sub">a darkroom escape</p>
-          <p class="title-epigraph">“Red light hides what red ink writes.”</p>
-          <button id="btnBegin" class="btn-brass" type="button">Begin</button>
-          <p class="title-foot">Click what catches your eye · headphones recommended</p>
-        </div>
-      </section>
-
-      <section id="ending" hidden aria-label="Ending">
-        <div class="ending-inner">
-          <p class="ending-kicker">Exposure complete</p>
-          <h2 class="ending-title">You step out<br>into the dark.</h2>
-          <div class="title-rule" aria-hidden="true"></div>
-          <p class="ending-body">Behind you, the red lamp keeps burning<br>for the next assistant.</p>
-          <p class="ending-stats" id="endingStats"></p>
-          <button id="btnAgain" class="btn-brass" type="button">Take another plate</button>
-        </div>
-      </section>
-    </div>
-  </div>
-  <script type="module" src="./src/main.js"></script>
+<div id="viewport">
+<div id="stage">
+<svg id="room" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-label="A photographic darkroom lit by a red safelight"></svg>
+<div id="tint" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="bloom" aria-hidden="true"></div>
+<header id="hud">
+<div class="brand">
+<span class="brand-title">Latent</span>
+<span class="brand-sub">a darkroom escape</span>
+</div>
+<nav class="hud-buttons" aria-label="Game menu">
+<button id="btnSound" class="hud-btn" type="button" title="Sound on / off" aria-label="Toggle sound">♪</button>
+<button id="btnHelp" class="hud-btn" type="button" title="How to play" aria-label="How to play">?</button>
+<button id="btnRestart" class="hud-btn" type="button" title="Start over" aria-label="Start over">↺</button>
+</nav>
+</header>
+<p id="caption" role="status" aria-live="polite"></p>
+<button id="hintBtn" type="button" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2h5c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3Zm-2.6 14h5.2m-4.6 2.4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+<span class="hint-label">Hint</span>
+</button>
+<div id="hintToast" hidden role="status" aria-live="polite"></div>
+<div id="pockets" aria-label="What you carry"></div>
+<div id="overlay" hidden></div>
+<section id="titlecard" aria-label="Title">
+<div class="title-inner">
+<p class="title-kicker">The Obscura Darkroom · Room VI</p>
+<h1 class="title-main">Latent</h1>
+<div class="title-rule" aria-hidden="true"></div>
+<p class="title-sub">a darkroom escape</p>
+<p class="title-epigraph">“Red light hides what red ink writes.”</p>
+<button id="btnBegin" class="btn-brass" type="button">Begin</button>
+<p class="title-foot">Click what catches your eye · headphones recommended</p>
+</div>
+</section>
+<section id="ending" hidden aria-label="Ending">
+<div class="ending-inner">
+<p class="ending-kicker">Exposure complete</p>
+<h2 class="ending-title">You step out<br>into the dark.</h2>
+<div class="title-rule" aria-hidden="true"></div>
+<p class="ending-body">Behind you, the red lamp keeps burning<br>for the next assistant.</p>
+<p class="ending-stats" id="endingStats"></p>
+<button id="btnAgain" class="btn-brass" type="button">Take another plate</button>
+</div>
+</section>
+</div>
+</div>
+<script type="module" src="./src/main.js"></script>
 </body>
 </html>

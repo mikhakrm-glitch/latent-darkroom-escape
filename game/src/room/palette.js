@@ -1,64 +1,29 @@
-// Shared palette, gradients, ink patterns and SVG builders: a red-lit engraving — flat oxblood shapes, hatching in the shadows, and three lights: lamp crimson, the obscura's cold window, old brass.
-export const C = {
-  ink: '#0b0608',
-  wallHi: '#3d1c23',
-  wall: '#2b1219',
-  wallLo: '#190a10',
-  floorHi: '#311a13',
-  floorLo: '#170b09',
-  woodHi: '#4a2b1e',
-  wood: '#33190f',
-  woodDeep: '#1f0e0c',
-  woodLine: '#160908',
-  red: '#ff4a36',
-  redHot: '#ff8a66',
-  redDeep: '#8f1b24',
-  ember: '#ffb066',
-  cream: '#f3e5c8',
-  paper: '#ecd9b3',
-  paperLo: '#c9b086',
-  paperInk: '#2c1c13',
-  brass: '#d6a14b',
-  brassHi: '#ffe1a3',
-  brassLo: '#7b5322',
-  iron: '#262124',
-  ironHi: '#4a4145',
-  green: '#5fbf9a',
-  greenDeep: '#1d4a44',
-  glass: '#a9ddd6',
-  blueNight: '#1c2748',
-};
+// Palette, gradients, ink patterns and SVG builders for the red-lit engraving look.
 export const FONT = {
   serif: "'IM Fell English', Georgia, 'Times New Roman', serif",
   sc: "'IM Fell English SC', 'IM Fell English', Georgia, serif",
   type: "'Special Elite', 'Courier New', Courier, monospace",
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-/** Build a text element with the room's typography. */
 export function label(x, y, str, opts = {}) {
   const { size = 10, fill = C.cream, font = 'type', anchor = 'middle', spacing = 0, opacity = 1, rotate = null, style = '' } = opts;
   const rot = rotate === null ? '' : ` transform="rotate(${rotate} ${x} ${y})"`;
   return `<text x="${x}" y="${y}" font-family="${FONT[font]}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" letter-spacing="${spacing}" opacity="${opacity}" style="${style}"${rot}>${esc(str)}</text>`;
 }
-/** A dashed brass outline that appears when the player hovers a hotspot. */
 export function glintFrame(x, y, w, h, r = 12) {
   return `<g class="glint"><rect class="glint-frame" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></g>`;
 }
-/** An ellipse glint for round hotspots. */
 export function glintOval(cx, cy, rx, ry) {
   return `<g class="glint"><ellipse class="glint-frame" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></g>`;
 }
-/** A dot of light that twinkles over interactable things on hover. */
 export function glintDot(x, y, r = 3.2) {
   return `<g class="glint"><circle class="glint-dot" cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${r * 2.6}" fill="rgba(255,225,160,.25)"/></g>`;
 }
-/** A row of rivets along a segment. */
 export function rivets(x1, y, x2, step, r = 2.2, fill = C.brassLo) {
   let out = '';
   for (let x = x1; x <= x2; x += step) out += `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
   return out;
 }
-/** The shared <defs> block for the room SVG. */
 export function roomDefs() {
   return `
 <defs>
@@ -117,12 +82,6 @@ export function roomDefs() {
 <radialGradient id="gDoorLight" cx=".5" cy=".44" r=".7">
 <stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#ffe2ab"/><stop offset="1" stop-color="#f0a45c"/>
 </radialGradient>
-<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#0a1024"/><stop offset=".62" stop-color="#1b2547"/><stop offset="1" stop-color="#2b3364"/>
-</linearGradient>
-<radialGradient id="gWinWarm" cx=".5" cy=".42" r=".72">
-<stop offset="0" stop-color="#fff3cd"/><stop offset=".55" stop-color="#f6b569"/><stop offset="1" stop-color="#dd8a41"/>
-</radialGradient>
 <linearGradient id="gGlassDark" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#27323f"/><stop offset=".5" stop-color="#0d1218"/><stop offset="1" stop-color="#05070a"/>
 </linearGradient>
@@ -153,16 +112,6 @@ export function roomDefs() {
 <pattern id="pHatchLight" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-36)">
 <line x1="0" y1="0" x2="0" y2="6" stroke="#ffd9a8" stroke-width="1.1" opacity=".14"/>
 </pattern>
-<pattern id="pCross" width="9" height="9" patternUnits="userSpaceOnUse">
-<path d="M0 0L9 9M9 0L0 9" stroke="#060304" stroke-width="1.5" opacity=".45"/>
-</pattern>
-<pattern id="pStipple" width="11" height="11" patternUnits="userSpaceOnUse">
-<circle cx="2" cy="3" r="1" fill="#060304" opacity=".5"/><circle cx="7.5" cy="8" r="1.1" fill="#060304" opacity=".45"/>
-</pattern>
-<pattern id="pGrainLines" width="8" height="4" patternUnits="userSpaceOnUse">
-<line x1="0" y1="1" x2="8" y2="1" stroke="#000" stroke-width=".8" opacity=".3"/>
-<line x1="0" y1="3.4" x2="8" y2="3.4" stroke="#ffd9a8" stroke-width=".6" opacity=".05"/>
-</pattern>
 <filter id="fSoft" x="-20%" y="-20%" width="140%" height="140%">
 <feGaussianBlur stdDeviation="5"/>
 </filter>
@@ -172,9 +121,30 @@ export function roomDefs() {
 <filter id="fBlurBig" x="-40%" y="-40%" width="180%" height="180%">
 <feGaussianBlur stdDeviation="11"/>
 </filter>
-<clipPath id="clipProj"><rect x="472" y="80" width="296" height="252" rx="3"/></clipPath>
+<linearGradient id="gRay" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffb080" stop-opacity=".26"/><stop offset=".55" stop-color="#ff6a4a" stop-opacity=".08"/><stop offset="1" stop-color="#ff5a3c" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="gBlotch" cx=".5" cy=".5" r=".5">
+<stop offset="0" stop-color="#ff9d7c" stop-opacity=".1"/><stop offset=".6" stop-color="#ff8a6a" stop-opacity=".05"/><stop offset="1" stop-color="#ff8a6a" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="gBlotchDark" cx=".5" cy=".5" r=".5">
+<stop offset="0" stop-color="#060203" stop-opacity=".42"/><stop offset=".65" stop-color="#060203" stop-opacity=".2"/><stop offset="1" stop-color="#060203" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="gColdSpill" cx=".5" cy=".5" r=".5">
+<stop offset="0" stop-color="#a9c2ff" stop-opacity=".26"/><stop offset=".5" stop-color="#8fb0ff" stop-opacity=".1"/><stop offset="1" stop-color="#8fb0ff" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="gLensGlass" cx=".38" cy=".32" r=".8">
+<stop offset="0" stop-color="#eaf4ff"/><stop offset=".35" stop-color="#9fc0ea"/><stop offset=".72" stop-color="#2a3f68"/><stop offset="1" stop-color="#0e1628"/>
+</radialGradient>
+<linearGradient id="gShadeMetal" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#5a4f54"/><stop offset=".35" stop-color="#3a3136"/><stop offset=".7" stop-color="#1c1619"/><stop offset="1" stop-color="#3a3034"/>
+</linearGradient>
+<radialGradient id="gPuddle" cx=".5" cy=".5" r=".5">
+<stop offset="0" stop-color="#ff8460" stop-opacity=".34"/><stop offset=".6" stop-color="#ff5a3c" stop-opacity=".12"/><stop offset="1" stop-color="#ff5a3c" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="gCloth" cx=".4" cy=".25" r=".9">
+<stop offset="0" stop-color="#3a2430"/><stop offset=".55" stop-color="#22131c"/><stop offset="1" stop-color="#100810"/>
+</radialGradient>
 <clipPath id="clipCabUpper"><rect x="967" y="246" width="170" height="154" rx="2"/></clipPath>
-<clipPath id="clipDoorway"><rect x="116" y="132" width="182" height="440" rx="2"/></clipPath>
-<clipPath id="clipRoom"><rect x="0" y="0" width="1280" height="720"/></clipPath>
 </defs>`;
 }

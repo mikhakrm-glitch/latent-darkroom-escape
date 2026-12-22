@@ -1,5 +1,4 @@
-// The pockets strip along the bottom of the frame: three brass-bound slots that show what
-// the room has given up. Clicking an item opens its close-up.
+// The pockets strip: what the room has given up; click an item to inspect it.
 import { state, onChange } from './state.js';
 const ITEMS = {
   'plate-exposed': {
