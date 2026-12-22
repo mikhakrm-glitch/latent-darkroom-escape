@@ -9,9 +9,9 @@ const BASE = () => ({
   hintsUsed: 1,
 });
 
-const POCKETED = { pencilTaken: true };
-const PLATE_POCKET = { ...POCKETED, plateTaken: true, inventory: ['wax-pencil', 'plate-exposed'] };
-const PLATE_DONE_POCKET = { ...POCKETED, plateTaken: true, plateDeveloped: true, inventory: ['wax-pencil', 'plate-developed'] };
+const POCKETED = { pencilTaken: true, noteTaken: true };
+const PLATE_POCKET = { ...POCKETED, plateTaken: true, inventory: ['m-note', 'wax-pencil', 'plate-exposed'] };
+const PLATE_DONE_POCKET = { ...POCKETED, plateTaken: true, plateDeveloped: true, inventory: ['m-note', 'wax-pencil', 'plate-developed'] };
 
 export function takeShot(name, game) {
   const base = BASE();

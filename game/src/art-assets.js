@@ -4,6 +4,7 @@ const FILES = {
   developed: 'developed-photo.svg',
   exposed: 'exposed-plate.svg',
   timer: 'timer-dial.svg',
+  note: 'note.svg',
 };
 const strings = {};
 
@@ -22,3 +23,4 @@ export const roomDefs = () => strings.room || '';
 export const developedPhotoSVG = () => strings.developed || '';
 export const exposedPlateSVG = () => strings.exposed || '';
 export const timerDialSVG = () => strings.timer || '';
+export const noteSVG = () => strings.note || '';

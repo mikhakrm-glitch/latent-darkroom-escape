@@ -154,6 +154,16 @@ return `
     <rect x="1061" y="477" width="70" height="96" rx="1.5" fill="none" stroke="#4a271d" stroke-width="1.2" opacity=".75"/>
     <circle cx="1040" cy="524" r="4.4" fill="url(#gBrassRound)" stroke="#3a2410" stroke-width="1"/>
     <circle cx="1062" cy="524" r="4.4" fill="url(#gBrassRound)" stroke="#3a2410" stroke-width="1"/>
+    <g id="cab-note" class="hot" data-hot="note" data-label="M.'s note" tabindex="0" role="button" aria-label="A pinned note on the cabinet door">
+      <rect x="981" y="487" width="52" height="62" rx="1.5" fill="#f2e3c2" stroke="#6b4a26" stroke-width="1.2" transform="rotate(-2 1007 518)"/>
+      <path d="M 1021 487 L 1033 497 L 1021 497 Z" fill="#d4be96"/>
+      <circle cx="1007" cy="490" r="2.4" fill="url(#gBrassRound)"/>
+      <text x="1005" y="507" font-family="'Special Elite',monospace" font-size="8.5" fill="#3a2718" text-anchor="middle">PLATE IV</text>
+      <ellipse cx="1005" cy="521" rx="15" ry="8" fill="none" stroke="#c9231f" stroke-width="1.6"/>
+      <text x="1005" y="524.5" font-family="'Special Elite',monospace" font-size="9.5" fill="#c9231f" text-anchor="middle">13 s</text>
+      <text x="1005" y="540" font-family="'Special Elite',monospace" font-size="7" fill="#3a2718" text-anchor="middle">only this one</text>
+      <g class="glint"><rect class="glint-frame" x="974" y="481" width="66" height="74" rx="8"/></g>
+    </g>
     ${bottles()}
   </g>`;
 }

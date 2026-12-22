@@ -8,7 +8,7 @@
 
 - **One room in a single frame**: iron door with a brass keypad, camera obscura and projection sheet, workbench with three developing trays, enlarger with an EXPOSE timer dial, plate cabinet with a three-window dial, drying line and red safelight.
 - **Three locks**: the cabinet dial (612, read off the street once the obscura's lens turns it right-side up), the enlarger timer (13 seconds, ringed in red on the pinned test strip), and the door keypad (7419, legible only on the developed plate).
-- **A clue hidden in plain sight** and **an inventory** ("What you carry") along the bottom edge: a red wax pencil in the apron's pocket (its close-up teaches why red ink vanishes under a red lamp), Plate IV, and the developed plate.
+- **A clue hidden in plain sight** and **an inventory** ("What you carry") along the bottom edge: M.'s note pinned to the cabinet door, a red wax pencil in the apron's pocket (its close-up teaches why red ink vanishes under a red lamp), and Plate IV (which develops into the final clue).
 - **A hint lamp** that only wakes once the room has stalled for 45 seconds.
 
 ## Run it

@@ -2,6 +2,12 @@
 import { state, onChange } from './state.js';
 
 const ITEMS = {
+  'm-note': {
+    name: 'M.\'s note',
+    sub: 'pinned note · click to read',
+    overlay: 'note',
+    icon: '<svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#e2cfa8"/><path d="M12 12h36v36H12z" fill="#f4e6c8" stroke="#6b4a26" stroke-width="1.2"/><path d="M16 22h24M16 28h20" stroke="#4a331a" stroke-width="1.5"/><ellipse cx="30" cy="37" rx="11" ry="5" fill="none" stroke="#c9231f" stroke-width="2"/></svg>',
+  },
   'wax-pencil': {
     name: 'Red wax pencil',
     sub: 'apron pocket · click to look',

@@ -16,6 +16,7 @@ import { keypadLockView } from './locks/keypad-lock.js';
 import { plateExposedView, developedView, } from './locks/plate-view.js';
 import { loadAssets } from './art-assets.js';
 import { pencilView } from './locks/pencil-view.js';
+import { noteView } from './locks/note-view.js';
 import { takeShot } from './shots.js';
 const $ = (id) => document.getElementById(id);
 const audio = createAudio();
@@ -43,6 +44,7 @@ function refresh() {
   room.classList.toggle('plate-in-tray', state.plateInTray);
   room.classList.toggle('plate-developed', state.plateDeveloped);
   room.classList.toggle('pencil-taken', state.pencilTaken);
+  room.classList.toggle('note-taken', state.noteTaken);
   room.classList.toggle('door-open', state.keypadSolved);
   const canvas = room.querySelector('#room-canvas .proj-scene');
   if (canvas) canvas.classList.toggle('upside-down', !state.projectionInverted);
@@ -126,6 +128,13 @@ function handleHot(id) {
     case 'keypad':
       audio.click();
       game.openOverlay('keypad');
+      break;
+    case 'note':
+      if (!state.noteTaken && S.takeNote()) {
+        audio.pickup();
+        say(SAY.noteTaken);
+        flyPickup("M.'s note", 1007, 518);
+      }
       break;
     case 'teststrip':
       audio.click();
@@ -232,6 +241,7 @@ registerOverlay('keypad', keypadLockView);
 registerOverlay('plate-exposed', plateExposedView);
 registerOverlay('developed', developedView);
 registerOverlay('pencil', pencilView);
+registerOverlay('note', noteView);
 registerOverlay('help', () => ({
   title: 'How to Play',
   sub: 'One room. Three locks. One plate that remembers what the red lamp hides.',
