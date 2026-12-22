@@ -1,0 +1,6 @@
+[
+  { "name": "1-latent-cover.jpg", "query": "?shot=cover" },
+  { "name": "2-the-obscura.jpg", "query": "?shot=projection" },
+  { "name": "3-plate-iv-developed.jpg", "query": "?shot=developed" },
+  { "name": "4-the-door-keypad.jpg", "query": "?shot=keypad" }
+]
